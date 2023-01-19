@@ -1,27 +1,22 @@
-import React from 'react';
-import Slider from '../components/Homepage/Slider';
-import Services from '../components/Homepage/Services';
-import About from '../components/Homepage/About';
-import Contact from '../components/Homepage/Contact';
-import { aboutSection } from '../components/Homepage/About/data'
-
-function Home() {
-     
+import HeroSection from "../components/HeroSection";
+import React  from 'react';
 
 
 
-  return (
+const Home = () => {
 
-     
-    <>
+    return (
+
+        <>
+        < HeroSection />
+        
+
+        </>
+
     
-    <Slider />
-    <Services />
-    <About{...aboutSection} />
-    <Contact />
- 
-    </>
-  );
-}
+
+     );
+
+    };
 
 export default Home;

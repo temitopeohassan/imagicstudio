@@ -1,79 +1,42 @@
-import React, { useState, useEffect } from 'react';
-import { FaBars, FaTimes } from 'react-icons/fa';
-import { IconContext } from 'react-icons/lib';
-import { Button } from '../../globalStyles';
-import Logo from '../../assets/img/logo.png';
-import {
-  Nav,
-  NavbarContainer,
-  NavLogo,
-  MobileIcon,
-  NavMenu,
-  NavItem,
-  NavLinks
-} from './HeaderElements';
+import Container from 'react-bootstrap/Container';
+import  '../../assets/css/responsive.css';
+import  '../../assets/css/main.css';
+import  '../../assets/css/style.css';
+import Logo from '../../assets/images/logo.png';
+import { Link } from 'react-router-dom';
 
-function Header() {
-  const [click, setClick] = useState(false);
-  const [button, setButton] = useState(true);
 
-  const handleClick = () => setClick(!click);
-  const closeMobileMenu = () => setClick(false);
+const Header = () => {
 
-  const showButton = () => {
-    if (window.innerWidth <= 960) {
-      setButton(false);
-    } else {
-      setButton(true);
-    }
-  };
-
-  useEffect(() => {
-    showButton();
-  }, []);
-
-  window.addEventListener('resize', showButton);
 
   return (
     <>
-      <IconContext.Provider value={{ color: '#fff' }}>
-        <Nav>
-          <NavbarContainer>
-            <NavLogo to='/' onClick={closeMobileMenu}>
-             <img src={Logo} alt='iMagic Studio' />
-              iMagic Studio
-            </NavLogo>
-            <MobileIcon onClick={handleClick}>
-              {click ? <FaTimes /> : <FaBars />}
-            </MobileIcon>
-            <NavMenu onClick={handleClick} click={click}>
-              <NavItem>
-                <NavLinks to='/' onClick={closeMobileMenu}>
-                  Home
-                </NavLinks>
-              </NavItem>
-              <NavItem>
-                <NavLinks to='/about' onClick={closeMobileMenu}>
-                  About
-                </NavLinks>
-              </NavItem>
-              <NavItem>
-                <NavLinks to='/services' onClick={closeMobileMenu}>
-                  Services
-                </NavLinks>
-              </NavItem>
-              <NavItem>
-                <NavLinks to='/contact' onClick={closeMobileMenu}>
-                  Contact
-                </NavLinks>
-              </NavItem>
+
+  <header className="header coporate-header">
+    <div className="sticky">
+      <Container>
+        <div className="logo"> <Link to="/"><img src={Logo} alt="" /></Link> </div>
+        
+  
+        <nav>
+          <ul id="ownmenu" className="ownmenu">
+            <li><Link to="/">HOME</Link></li>
+            <li><Link to="/about"> ABOUT </Link></li>
+            <li><Link to="/services"> SERVICES </Link></li>
+            <li><Link to="/quote"> QUOTE</Link></li>
+            <li><Link to="/blog"> BLOG </Link></li>
+            <li><Link to="/contact"> CONTACT</Link></li>
             
-            </NavMenu>
-          </NavbarContainer>
-        </Nav>
-      </IconContext.Provider>
+            
+          </ul>
+        </nav>
+      </Container>
+    </div>
+  </header>
+  
+   
     </>
-  );
+  )
 }
 
-export default Header;
+export default Header
