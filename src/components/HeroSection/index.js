@@ -10,11 +10,10 @@ function HeroSection() {
         <img
           className="d-block w-100"
           src={Banner1}
-          alt="First slide"
+          alt="Unique Solutions"
         />
         <Carousel.Caption>
-          <h3>First slide label</h3>
-          <p>Nulla vitae elit libero, a pharetra augue mollis interdum.</p>
+          <h3>Unique Solutions</h3>
         </Carousel.Caption>
       </Carousel.Item>
       <Carousel.Item>
@@ -25,22 +24,18 @@ function HeroSection() {
         />
 
         <Carousel.Caption>
-          <h3>Second slide label</h3>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <h3>Experienced Team</h3>
         </Carousel.Caption>
       </Carousel.Item>
       <Carousel.Item>
         <img
           className="d-block w-100"
           src={Banner3}
-          alt="Third slide"
+          alt="Turnkey Packages"
         />
 
         <Carousel.Caption>
-          <h3>Third slide label</h3>
-          <p>
-            Praesent commodo cursus magna, vel scelerisque nisl consectetur.
-          </p>
+          <h3>Turnkey Packages</h3>
         </Carousel.Caption>
       </Carousel.Item>
     </Carousel>
