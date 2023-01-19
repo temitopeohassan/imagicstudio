@@ -597,6 +597,7 @@ header.coporate-header .ownmenu > li > .megamenu {
 }
 .bg-parallax{
 	background-size:cover !important;
+	background:url(../images/bg/bg-parallax.jpg) no-repeat;
 }
 /*=======================================================
       SUB BANNER
