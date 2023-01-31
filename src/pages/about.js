@@ -61,18 +61,18 @@ const About = () => {
         <ul className="row padding-left-50 padding-right-50">
           <li className="col-sm-3">
             <div className="icon"> <img src={flowIcon1} alt="" /> </div>
-            <h6>Discovery</h6>
-            <p>The first step in the process is learning what the problem is</p>
+          <h6>Discovery</h6>
+            <p>The initial thing to consider in the process is learning what the problem is, adequately defining the problem is a crucial first step </p>
           </li>
           <li className="col-sm-3">
             <div className="icon"> <img src={flowIcon2} alt="" /> </div>
             <h6>Design</h6>
-            <p>With this knowlede, we come up with a solution  </p>
+            <p>With this knowledge, we brainstorm ideas in search of what would be appropriate for the  specific situation  we are facing </p>
           </li>
           <li className="col-sm-3">
             <div className="icon"> <img src={flowIcon3} alt="" /> </div>
             <h6>Develop</h6>
-            <p>Once we receive approval for the solution, we create it </p>
+            <p>Which ever idea is selected and approved by the client is built and tested to ensure everything is working as it should   </p>
           </li>
           <li className="col-sm-3">
             <div className="icon"> <img src={flowIcon4} alt="" /> </div>

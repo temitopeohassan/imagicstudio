@@ -24,7 +24,7 @@ function WelcomeSection() {
 
           <li className="col-md-3"> <img src={Banner2} alt="" />
             <h6>Digital Marketing</h6>
-            <p>DWe provide a range of digital marketing services including search engine optimization (SEO), social media marketing, pay-per-click advertising, email marketing, and more.</p>
+            <p>We provide a range of digital marketing services including search engine optimization (SEO), social media marketing, pay-per-click advertising, email marketing, and more.</p>
           </li>
           
 
@@ -36,7 +36,7 @@ function WelcomeSection() {
 
           <li className="col-md-3"> <img src={Banner4} alt="" />
             <h6>Digital Consultancy</h6>
-            <p>We provide digital consultancy services to help businesses understand the digital landscape and develop strategies to achieve their goals. Graphic Design: We create visually appealing graphics and design elements for your business, such as logos, brochures, flyers, and more.</p>
+            <p>We provide digital consultancy services to help businesses understand the digital landscape and develop strategies to achieve their goals.  </p>
           </li>
         </ul>
       </div>

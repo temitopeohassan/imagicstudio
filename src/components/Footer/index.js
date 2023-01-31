@@ -56,16 +56,16 @@ Founded in 2004, we have over a decade of experience in helping businesses of al
               <li> <i className="fa fa-map-marker"></i>Suite D222 Ikota Shopping Complex,  
                 Ajah, Ibeju-Lekki, Lagos</li>
               <li> <i className="fa fa-envelope"></i>hello@imagicstudio.co</li>
-              <li><i className="fa fa-phone"></i> (+234)08186284173 </li>
+              <li><i className="fa fa-phone"></i> (+234)09112972377 </li>
             </ul>
 				<ul className="social_icons aling-left">
               <li>
-								<Link to="https://www.instagram.com/imagicstudiong" target="_blank" rel="noreferrer" title="Instagram">
+								<Link to="https://www.instagram.com/imagicstudioco" target="_blank" rel="noreferrer" title="Instagram">
 								<FaInstagram />
 								</Link>
 							</li>
 							<li>
-								<Link to="https://twitter.com/imagicstudiong" target="_blank" rel="noreferrer" title="Facebook">
+								<Link to="https://facebook.com/imagicstudioco" target="_blank" rel="noreferrer" title="Facebook">
 									<FaFacebookF />
 								</Link>
 							</li>

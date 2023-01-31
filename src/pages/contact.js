@@ -88,7 +88,7 @@ const Contact = () => {
               </li>
               <li className="col-sm-4"> <i className="fa fa-phone"></i>
                 <h4 className="font-alegreya">Call Us</h4>
-                <p>(+234)08186284173</p>
+                <p>(+234)09112972377</p>
                
               </li>
             </ul>

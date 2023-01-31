@@ -3,8 +3,9 @@ import React from 'react';
 import Home  from './pages/index';
 import About  from './pages/about';
 import Services  from './pages/services';
-import Journal  from './pages/journal';
-import Shop  from './pages/shop';
+import Blog  from './pages/blog';
+import Posts  from './pages/posts';
+import Quote  from './pages/quote';
 import Contact  from './pages/contact';
 import Privacy  from './pages/privacy';
 import Terms  from './pages/terms';
@@ -32,8 +33,9 @@ function App() {
           <Route exact path="/" element={<Home />}/>
           <Route path="/about" element={<About />}/>
           <Route path="/services" element={<Services />}/>
-          <Route path="/journal" element={<Journal />}/>
-          <Route path="/shop" element={<Shop />}/>
+          <Route path="/blog" element={<Blog />}/>
+        <Route path='/posts/:id' component={Posts} />
+          <Route path="/quote" element={<Quote />}/>
           <Route path="/contact" element={<Contact />}/>
           <Route path="/privacy" element={<Privacy />}/>
           <Route path="/terms" element={<Terms />}/>
