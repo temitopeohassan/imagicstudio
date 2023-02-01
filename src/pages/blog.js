@@ -41,7 +41,7 @@ const Blog = () => {
         
           </div>
           
-          <BlogSideBar />
+          
          
         </div>
       </div>

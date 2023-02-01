@@ -1,4 +1,5 @@
 import React  from 'react';
+import Container from 'react-bootstrap/Container';
 
 const Quote = () => {
 
@@ -15,6 +16,7 @@ const Quote = () => {
     </div>
   </section>
  <div id="content"> 
+  <Container>
   <section className="contact-us light-gray-bg">
       <div className="container-fluid">
         <div className="row">
@@ -28,7 +30,7 @@ const Quote = () => {
              
              <div class="row">
               <div class="col-lg-6">
-                <form class="row" id="freelance-quote" action="include/form.php" method="post" enctype="multipart/form-data">
+                <form class="row" id="freelance-quote" action=" " method="post" enctype="multipart/form-data">
                   <div class="form-process">
                     <div class="css3-spinner">
                       <div class="css3-spinner-scaler"></div>
@@ -44,12 +46,12 @@ const Quote = () => {
                   </div>
                   <div class="col-6 form-group">
                     <label>Phone:</label><br />
-                    <input type="text" name="freelance-quote-phone" id="freelance-quote-phone" class="form-control required" value="" placeholder="02-232-2424" />
+                    <input type="text" name="freelance-quote-phone" id="freelance-quote-phone" class="form-control required" value="" placeholder="011-234-5678" />
                   </div>
                   <div class="col-6 form-group">
                     <label>Country:</label>
                     <select class="form-select required" name="freelance-quote-country" id="freelance-quote-country">
-                      <option value="AX">&#197;land Islands</option>
+                      <option value="">-- Select One --</option>
                       <option value="AF">Afghanistan</option>
                       <option value="AL">Albania</option>
                       <option value="DZ">Algeria</option>
@@ -279,7 +281,7 @@ const Quote = () => {
                       <option value="UG">Uganda</option>
                       <option value="UA">Ukraine</option>
                       <option value="AE">United Arab Emirates</option>
-                      <option value="GB" selected='selected'>United Kingdom (UK)</option>
+                      <option value="GB">United Kingdom (UK)</option>
                       <option value="US">United States (US)</option>
                       <option value="UY">Uruguay</option>
                       <option value="UZ">Uzbekistan</option>
@@ -312,14 +314,20 @@ const Quote = () => {
                     </select>
                   </div>
                   <div class="col-6 form-group">
-                    <label>Project Type:</label>
+                    <label>Service Required:</label>
                     <select class="form-select required" name="freelance-quote-project-type" id="freelance-quote-project-type">
                       <option value="">-- Select One --</option>
-                      <option value="PSD to HTML">PSD to HTML</option>
-                      <option value="Canvas">Canvas</option>
-                      <option value="Infographics Design">Infographics Design</option>
-                      <option value="Logo Design">Logo Design</option>
-                      <option value="Mobile Apps">Mobile Apps</option>
+                      <option value="Digital Marketing">Digital Marketing</option>
+                      <option value="Website Design & Development">Website Design & Development</option>
+                      <option value="Software Development">Software Development</option>
+                      <option value="Blockchain Development">Blockchain Development</option>
+                      <option value="Mobile App Development">Mobile App Development</option>
+                      <option value="E-commerce Solutions">E-commerce Solutions</option>
+                      <option value="Digital Marketing">Digital Marketing</option>
+                      <option value="Writing Services">Writing Services</option>
+                      <option value="Audio Visual Production Services">Audio Visual Production Services</option>
+                      <option value="Graphics Design">Graphics Design</option>
+                      <option value="Digital Consultancy">Digital Consultancy</option>
                     </select>
                   </div>
                   <div class="col-6 form-group">
@@ -343,7 +351,7 @@ const Quote = () => {
                     <input type="file" id="freelance-quote-sample" name="freelance-quote-sample" class="file-loading" data-show-preview="false" />
                   </div>
                   <div class="col-12 form-group">
-                    <label>Additional Notes:</label>
+                    <label>Project Description:</label>
                     <textarea name="freelance-quote-additional-notes" id="freelance-quote-additional-notes" class="form-control" cols="30" rows="8"></textarea>
                   </div>
                   <div class="col-12 d-none">
@@ -358,19 +366,10 @@ const Quote = () => {
               </div>
 
               <div class="col-lg-6 ps-lg-5">
-                <p><span class="dropcap">F</span>oster best practices effectiveness inspire breakthroughs solve immunize turmoil. Policy dialogue peaceful The Elders rural global support. Process inclusive innovate readiness, public sector complexity. Lifting people up cornerstone partner, technology working families civic engagement activist recognize potential global network. Countries tackling solution respond change-makers tackle. Assistance, giving; fight against malnutrition experience in the field lasting change scalable. Empowerment long-term, fairness policy community progress social responsibility; Cesar Chavez recognition. Expanding community ownership visionary indicator pursue these aspirations accessibility. Achieve; worldwide, life-saving initiative facilitate. New approaches, John Lennon humanitarian relief fundraise vaccine Jane Jacobs community health workers Oxfam. Our ambitions informal economies.</p>
-
-                <blockquote class="topmargin bottommargin">
-                  <p>Human rights healthcare immunize; advancement grantees. Medical supplies; meaningful, truth technology catalytic effect. Promising development capacity building international enable poverty.</p>
-                </blockquote>
-
-                <div class="w-100">
-                  <p>Provide, Aga Khan, interconnectivity governance fairness replicable, new approaches visionary implementation. End hunger evolution, future promising development youth. Public sector, small-scale farmers; harness facilitate gender. Contribution dedicated global change movements, prosperity accelerate progress citizens of change. Elevate; accelerate reduce child mortality; billionaire philanthropy fluctuation, plumpy'nut care opportunity catalyze. Partner deep.</p>
-                </div>
-
-                <div class="w-100">
-                  <p>Frontline harness criteria governance freedom contribution. Campaign Angelina Jolie natural resources, Rockefeller peaceful philanthropy human potential. Justice; outcomes reduce carbon emissions nonviolent resistance human being. Solve innovate aid communities; benefit truth rural development UNICEF meaningful work. Generosity Action Against Hunger relief; many voices impact crisis situation poverty pride. Vaccine carbon.</p>
-                </div>
+              <p>Thank you for your interest in iMagic Studio. We are a full-service digital marketing and software development company based in Nigeria, offering a wide range of services to help businesses grow their online presence and achieve their goals.</p>
+                   <div class="w-100">
+                  <p>To receive a quote for your project, please fill out the form with as much information as possible. Our team will review your request and get back to you promptly with a detailed quote.</p>
+                    </div>
 
               </div>
             </div>
@@ -379,6 +378,7 @@ const Quote = () => {
         </div>
       </div>
     </section>
+  </Container>
 </div>
         </>
 
