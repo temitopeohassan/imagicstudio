@@ -7,6 +7,9 @@ import Blog  from './pages/blog';
 import Posts  from './pages/posts';
 import Quote  from './pages/quote';
 import Contact  from './pages/contact';
+import Twitter  from './pages/twitter';
+import Facebook  from './pages/facebook';
+import Instagram  from './pages/instagram';
 import Privacy  from './pages/privacy';
 import Terms  from './pages/terms';
 import Header from "./components/Header";
@@ -37,6 +40,9 @@ function App() {
         <Route path='/posts/:id' component={Posts} />
           <Route path="/quote" element={<Quote />}/>
           <Route path="/contact" element={<Contact />}/>
+          <Route path="/twitter" element={<Twitter />}/>
+          <Route path="/facebook" element={<Facebook />}/>
+          <Route path="/instagram" element={<Instagram />}/>
           <Route path="/privacy" element={<Privacy />}/>
           <Route path="/terms" element={<Terms />}/>
 
