@@ -60,18 +60,18 @@ Founded in 2004, we have over a decade of experience in helping businesses of al
             </ul>
 				<ul className="social_icons aling-left">
               <li>
-								<Link to="https://www.instagram.com/imagicstudioco" target="_blank" rel="noreferrer" title="Instagram">
+								<Link to="/instagram" target="_blank" rel="noreferrer" title="Instagram">
 								<FaInstagram />
 								</Link>
 							</li>
 							<li>
-								<Link to="https://facebook.com/imagicstudioco" target="_blank" rel="noreferrer" title="Facebook">
+								<Link to="/facebook" target="_blank" rel="noreferrer" title="Facebook">
 									<FaFacebookF />
 								</Link>
 							</li>
 						
 							<li>
-								<Link to="https://twitter.com/imagicstudioco" target="_blank" rel="noreferrer" title="Twitter">
+								<Link to="/twitter" target="_blank" rel="noreferrer" title="Twitter">
 									<FaTwitter />
 								</Link>
 							</li>
