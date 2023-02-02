@@ -4,7 +4,6 @@ import  '../assets/css/main.css';
 import  '../assets/css/style.css';
 import { blogList } from '../config/data';
 import EmptyList from '../components/common/EmptyList';
-import BlogSideBar from '../components/BlogSideBar';
 import BlogList from '../components/Home/BlogList';
 
 
@@ -40,7 +39,6 @@ const Blog = () => {
       {!blogs.length ? <EmptyList /> : <BlogList blogs={blogs} />}
         
           </div>
-          
           
          
         </div>

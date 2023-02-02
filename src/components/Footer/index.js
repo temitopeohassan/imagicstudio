@@ -6,6 +6,9 @@ import { Link } from 'react-router-dom';
 import { FaInstagram } from 'react-icons/fa';
 import { FaFacebookF } from 'react-icons/fa';
 import { FaTwitter } from 'react-icons/fa';
+import { FaMapMarker } from 'react-icons/fa';
+import { FaPhone } from 'react-icons/fa';
+import { FaEnvelope } from 'react-icons/fa';
 import img from '../../assets/images/logo-footer.png';
 
 
@@ -33,7 +36,7 @@ Founded in 2004, we have over a decade of experience in helping businesses of al
           <div className="col-md-4">
             <h6>Quick Links</h6>
             <p>
-            <ul class="links">
+            <ul className="links">
            
             <li><Link to="/">HOME</Link></li>
             <li><Link to="/about"> ABOUT </Link></li>
@@ -52,11 +55,11 @@ Founded in 2004, we have over a decade of experience in helping businesses of al
             <h6>Contact Us </h6>
             <div className="news-letter">
 				
-        <ul class="personal-info">
-              <li> <i className="fa fa-map-marker"></i>Suite D222 Ikota Shopping Complex,  
+        <ul className="personal-info">
+              <li> <FaMapMarker />Suite D222 Ikota Shopping Complex,  
                 Ajah, Ibeju-Lekki, Lagos</li>
-              <li> <i className="fa fa-envelope"></i>hello@imagicstudio.co</li>
-              <li><i className="fa fa-phone"></i> (+234)09112972377 </li>
+              <li> <FaEnvelope />hello@imagicstudio.co</li>
+              <li><FaPhone /> (+234)09112972377 </li>
             </ul>
 				<ul className="social_icons aling-left">
               <li>

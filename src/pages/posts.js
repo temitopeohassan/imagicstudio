@@ -15,12 +15,11 @@ const Posts = () => {
     if (blog) {
       setBlog(blog);
     }
-  }, []);
+  }, [id]);
 
-    return (
-
-      <>
-      <Link className='blog-goBack' to='/'>
+  return (
+    <>
+      <Link className='blog-goBack' to='/blog'>
         <span> &#8592;</span> <span>Go Back</span>
       </Link>
       {blog ? (
@@ -43,10 +42,7 @@ const Posts = () => {
         <EmptyList />
       )}
     </>
-    
-
-     );
-
-    };
+  );
+};
 
 export default Posts;

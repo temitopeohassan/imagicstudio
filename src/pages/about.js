@@ -18,9 +18,9 @@ const About = () => {
 
         <>
      
-	 <section class="sub-banner">
-    <div class="container">
-      <div class="position-center-center">
+	 <section className="sub-banner">
+    <div className="container">
+      <div className="position-center-center">
         <h2>About</h2>
       
       </div>

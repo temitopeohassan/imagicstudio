@@ -1,7 +1,27 @@
-import React  from 'react';
-
+import React, { useState } from "react";
+import { FaMapMarker } from 'react-icons/fa';
+import { FaPhone } from 'react-icons/fa';
+import { FaClock } from 'react-icons/fa';
 
 const Contact = () => {
+    const [formData, setFormData] = useState({
+  name: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: ""
+  });
+
+  const handleChange = (event) => {
+    setFormData({ ...formData, [event.target.name]: event.target.value });
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    console.log(formData);
+    // Submit the form data to an API or perform any other action
+  };
+
 
     return (
 
@@ -28,37 +48,68 @@ const Contact = () => {
             <h3 className="font-alegreya margin-top-50">Get In Touch With Us</h3>
             <div className="contact-form"> 
             
-              <div role="form" id="contact_form" className="contact-form" method="post" onSubmit="return false">
+              <div>
+                <form id="contact_form" className="contact-form" method="post" onSubmit={handleSubmit}>
                 <ul className="row">
                   <li className="col-sm-6">
                     <label>*NAME
-                      <input type="text" className="form-control" name="name" id="name" placeholder="" />
+                      <input
+                        type="text"
+                        name="name"
+                        value={formData.name}
+                        onChange={handleChange}
+                        placeholder="John Doe"
+                      />
                     </label>
                   </li>
                   <li className="col-sm-6">
                     <label>*EMAIL
-                      <input type="text" className="form-control" name="email" id="email" placeholder="" />
+                      <input
+                        type="text"
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
+                        placeholder="user@company.com"
+                      />
                     </label>
                   </li>
                   <li className="col-sm-6">
                     <label>PHONE
-                      <input type="text" className="form-control" name="company" id="company" placeholder="" />
+                      <input
+                        type="text"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
+                        placeholder="011-234-5678"
+                      />
                     </label>
                   </li>
                   <li className="col-sm-6">
                     <label>SUBJECT
-                      <input type="text" className="form-control" name="website" id="website" placeholder="" />
+                      <input
+                        type="text"
+                        name="subject"
+                        value={formData.subject}
+                        onChange={handleChange}
+                        placeholder="Message Title"
+                      />
                     </label>
                   </li>
                   <li className="col-sm-12">
                     <label>*MESSAGE
-                      <textarea className="form-control" name="message" id="message" rows="5" placeholder=""></textarea>
+                      <textarea
+                        name="message"
+                        value={formData.message}
+                        onChange={handleChange}
+                        placeholder="Message"
+                      />
                     </label>
                   </li>
                   <li className="col-sm-12 no-margin">
-                    <button type="submit" value="submit" className="btn" id="btn_submit" onClick="proceed();">SEND NOW</button>
+                   <button type="submit">Submit</button>
                   </li>
                 </ul>
+                </form>
               </div>
             </div>
           </div>
@@ -76,17 +127,17 @@ const Contact = () => {
           </div>
           <div className="col-md-8">
             <ul className="row">
-              <li className="col-sm-4"> <i className="fa fa-map-marker"></i>
+              <li className="col-sm-4"> <FaMapMarker />
                 <h4 className="font-alegreya">Visit Us</h4>
                 <p>Suite D222 Ikota Shopping Complex,  
                 Ajah, Ibeju-Lekki, Lagos</p>
               </li>
-              <li className="col-sm-4"> <i className="fa fa-clock"></i>
+              <li className="col-sm-4"> <FaClock />
                 <h4 className="font-alegreya">Working Hours</h4>
                 <p>Mon - Fri : 9:00 AM - 9:00 PM</p>
                 <p>Sat : 9:00 AM - 2:00 PM</p>
               </li>
-              <li className="col-sm-4"> <i className="fa fa-phone"></i>
+              <li className="col-sm-4"> <FaPhone />
                 <h4 className="font-alegreya">Call Us</h4>
                 <p>(+234)09112972377</p>
                

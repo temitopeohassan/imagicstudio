@@ -1,7 +1,29 @@
-import React  from 'react';
+import React, { useState } from "react";
 import Container from 'react-bootstrap/Container';
 
 const Quote = () => {
+  const [formData, setFormData] = useState({
+  name: "",
+    email: "",
+    company: "",
+    country: "",
+    phone: "",
+    industry: "",
+    serviceRequired: "",
+    estimatedTurnaround: "",
+    budget: "",
+    description: ""
+  });
+
+  const handleChange = (event) => {
+    setFormData({ ...formData, [event.target.name]: event.target.value });
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    console.log(formData);
+    // Submit the form data to an API or perform any other action
+  };
 
     return (
 
@@ -17,7 +39,7 @@ const Quote = () => {
   </section>
  <div id="content"> 
   <Container>
-  <section className="contact-us light-gray-bg">
+    <section className="contact-us light-gray-bg">
       <div className="container-fluid">
         <div className="row">
      
@@ -28,30 +50,51 @@ const Quote = () => {
             <div className="contact-form"> 
             
              
-             <div class="row">
-              <div class="col-lg-6">
-                <form class="row" id="freelance-quote" action=" " method="post" enctype="multipart/form-data">
-                  <div class="form-process">
-                    <div class="css3-spinner">
-                      <div class="css3-spinner-scaler"></div>
+             <div className="row">
+              <div className="col-lg-6">
+                <form className="row" id="freelance-quote" onSubmit={handleSubmit}>
+                  <div className="form-process">
+                    <div className="css3-spinner">
+                      <div className="css3-spinner-scaler"></div>
                     </div>
                   </div>
-                  <div class="col-12 form-group">
+                  <div className="col-12 form-group">
                     <label>Name:</label>
-                    <input type="text" name="freelance-quote-name" id="freelance-quote-name" class="form-control required" value="" placeholder="John Doe" />
+                   <input type="text" 
+                    name="name" 
+                    id="name" 
+                    className="form-control required" 
+                    value={formData.name}
+                    onChange={handleChange} 
+                    placeholder="John Doe" 
+                   />
                   </div>
-                  <div class="col-12 form-group">
+                  <div className="col-12 form-group">
                     <label>Email:</label>
-                    <input type="email" name="freelance-quote-email" id="freelance-quote-email" class="form-control required" value="" placeholder="user@company.com" />
+                    <input type="email" 
+                    name="email" 
+                    id="email" 
+                    className="form-control required" 
+                    value={formData.email}
+                    onChange={handleChange}
+                    placeholder="user@company.com" />
                   </div>
-                  <div class="col-6 form-group">
+                  <div className="col-6 form-group">
                     <label>Phone:</label><br />
-                    <input type="text" name="freelance-quote-phone" id="freelance-quote-phone" class="form-control required" value="" placeholder="011-234-5678" />
+                    <input type="text" 
+                    name="phone" 
+                    id="phone" 
+                    className="form-control required" 
+                    value={formData.phone}
+                    onChange={handleChange} 
+                    placeholder="011-234-5678" />
                   </div>
-                  <div class="col-6 form-group">
+                  <div className="col-6 form-group">
                     <label>Country:</label>
-                    <select class="form-select required" name="freelance-quote-country" id="freelance-quote-country">
-                      <option value="">-- Select One --</option>
+                    <select className="form-select required" 
+                    name="country" 
+                    id="country">
+                      <option value="" selected>-- Select One --</option>
                       <option value="AF">Afghanistan</option>
                       <option value="AL">Albania</option>
                       <option value="DZ">Algeria</option>
@@ -295,27 +338,35 @@ const Quote = () => {
                       <option value="YE">Yemen</option>
                       <option value="ZM">Zambia</option>
                       <option value="ZW">Zimbabwe</option>
+                      
+                      
                     </select>
                   </div>
-                  <div class="col-6 form-group">
+                  <div className="col-6 form-group">
                     <label>Company Name:</label><br />
-                    <input type="text" name="freelance-quote-company" id="freelance-quote-company" class="form-control" value="" placeholder="Company Inc." />
+                    <input type="text" 
+                    name="company" 
+                    id="company" 
+                    className="form-control" 
+                    value={formData.company} 
+                    onChange={handleChange}
+                    placeholder="Company Inc." 
+                    />
                   </div>
-                  <div class="col-6 form-group">
+                  <div className="col-6 form-group">
                     <label>Industry:</label>
-                    <select class="form-select" name="freelance-quote-industry" id="freelance-quote-industry">
-                      <option value="">-- Select One --</option>
-                      <option value="Information Technology">Information Technology</option>
-                      <option value="Media &amp; Communications">Media &amp; Communications</option>
-                      <option value="Art &amp; Crafts">Art &amp; Crafts</option>
-                      <option value="Education">Education</option>
-                      <option value="Cargo &amp; Shipping">Cargo &amp; Shipping</option>
-                      <option value="Science">Science</option>
-                    </select>
+                    <input type="text" 
+                    name="industry" 
+                    id="industry"
+                  className="form-control" 
+                      value={formData.industry}
+                      onChange={handleChange}
+                    placeholder="Aviation/Medicine/Marketing/Retail" 
+                   />
                   </div>
-                  <div class="col-6 form-group">
+                  <div className="col-6 form-group">
                     <label>Service Required:</label>
-                    <select class="form-select required" name="freelance-quote-project-type" id="freelance-quote-project-type">
+                    <select className="form-select required" name="serviceRequired" value={formData.serviceRequired}  id="project-type">
                       <option value="">-- Select One --</option>
                       <option value="Digital Marketing">Digital Marketing</option>
                       <option value="Website Design & Development">Website Design & Development</option>
@@ -330,44 +381,56 @@ const Quote = () => {
                       <option value="Digital Consultancy">Digital Consultancy</option>
                     </select>
                   </div>
-                  <div class="col-6 form-group">
+                  <div className="col-6 form-group">
                     <label>Expected Turnaround:</label>
-                    <select class="form-select required" name="freelance-quote-turnaround" id="freelance-quote-turnaround">
+                    <select className="form-select required" 
+                    name="estimatedTurnaround" 
+                    id="turnaround">
                       <option value="">-- Select One --</option>
                       <option value="Less than 3 Days">Less than 3 Days</option>
                       <option value="Within a Week">Within a Week</option>
                       <option value="7 to 15 Days">7 to 15 Days</option>
                       <option value="Within a Month">Within a Month</option>
                       <option value="1 to 3 Months">1 to 3 Months</option>
+                      value={formData.estimatedTurnaround}
                     </select>
                   </div>
-                  <div class="w-100"></div>
-                  <div class="col-12 form-group">
+                  <div className="w-100"></div>
+                  <div className="col-12 form-group">
                     <label>Estimate Budget:</label>
-                    <input class="input-range-slider price-range-slider required" name="freelance-quote-budget" id="freelance-quote-budget" />
+                    <input type="text"
+                    name="budget" 
+                    id="budget"
+                    value={formData.budget}
+                    onChange={handleChange} 
+                    />
                   </div>
-                  <div class="col-12 form-group">
-                    <label>Sample File:</label>
-                    <input type="file" id="freelance-quote-sample" name="freelance-quote-sample" class="file-loading" data-show-preview="false" />
-                  </div>
-                  <div class="col-12 form-group">
+                
+                  <div className="col-12 form-group">
                     <label>Project Description:</label>
-                    <textarea name="freelance-quote-additional-notes" id="freelance-quote-additional-notes" class="form-control" cols="30" rows="8"></textarea>
+                    <textarea 
+                    name="description" 
+                    id="additional-notes" 
+                    className="form-control" 
+                    cols="30" 
+                    rows="8"
+                    value={formData.description}
+                    onChange={handleChange}
+                    >
+                    </textarea>
                   </div>
-                  <div class="col-12 d-none">
-                    <input type="text" id="freelance-quote-botcheck" name="freelance-quote-botcheck" value="" />
-                  </div>
-                  <div class="col-12">
-                    <button type="submit" name="freelance-quote-submit" class="btn btn-secondary">Send Quote</button>
+               
+                  <div className="col-12">
+                    <button type="submit" name="submit" className="btn btn-secondary">Send Quote</button>
                   </div>
 
-                  <input type="hidden" name="prefix" value="freelance-quote-" />
+                  <input type="hidden" name="prefix" value="" />
                 </form>
               </div>
 
-              <div class="col-lg-6 ps-lg-5">
+              <div className="col-lg-6 ps-lg-5">
               <p>Thank you for your interest in iMagic Studio. We are a full-service digital marketing and software development company based in Nigeria, offering a wide range of services to help businesses grow their online presence and achieve their goals.</p>
-                   <div class="w-100">
+                   <div className="w-100">
                   <p>To receive a quote for your project, please fill out the form with as much information as possible. Our team will review your request and get back to you promptly with a detailed quote.</p>
                     </div>
 
