@@ -19,6 +19,10 @@ const Quote = () => {
     setFormData({ ...formData, [event.target.name]: event.target.value });
   };
 
+const [estimatedTurnaround, setTurnaround] = useState(''); 
+
+const [serviceRequired, setServiceRequired] = useState(''); 
+
   const handleSubmit = (event) => {
     event.preventDefault();
     console.log(formData);
@@ -366,7 +370,12 @@ const Quote = () => {
                   </div>
                   <div className="col-6 form-group">
                     <label>Service Required:</label>
-                    <select className="form-select required" name="serviceRequired" value={formData.serviceRequired}  id="project-type">
+                    <select className="form-select required" 
+                    name="serviceRequired" 
+                    value={serviceRequired} 
+                    defaultValue="" 
+                      onChange={e => setServiceRequired(e.target.value)} 
+                    id="project-type">
                       <option value="">-- Select One --</option>
                       <option value="Digital Marketing">Digital Marketing</option>
                       <option value="Website Design & Development">Website Design & Development</option>
@@ -384,7 +393,10 @@ const Quote = () => {
                   <div className="col-6 form-group">
                     <label>Expected Turnaround:</label>
                     <select className="form-select required" 
-                    name="estimatedTurnaround" 
+                    name="estimatedTurnaround"  
+                    defaultValue=""
+                     value={estimatedTurnaround} 
+                      onChange={e => setTurnaround(e.target.value)}
                     id="turnaround">
                       <option value="">-- Select One --</option>
                       <option value="Less than 3 Days">Less than 3 Days</option>

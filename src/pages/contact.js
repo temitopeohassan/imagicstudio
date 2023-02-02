@@ -1,7 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { FaMapMarker } from 'react-icons/fa';
 import { FaPhone } from 'react-icons/fa';
 import { FaClock } from 'react-icons/fa';
+import useForm from "../useForm";
+
+
+const FORM_ENDPOINT = "https://formsubmit.io/send/f661f605-7b69-43a6-9589-6be0cbf2aa61";
 
 const Contact = () => {
     const [formData, setFormData] = useState({
@@ -16,12 +20,24 @@ const Contact = () => {
     setFormData({ ...formData, [event.target.name]: event.target.value });
   };
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    console.log(formData);
-    // Submit the form data to an API or perform any other action
+
+ const formElement = useRef(null);
+  const additionalData = {
+    sent: new Date().toISOString(),
   };
 
+  const { handleSubmit, status } = useForm({
+    form: formElement.current,
+    additionalData,
+  });
+
+  if (status === "success") {
+    
+  }
+
+  if (status === "error") {
+   
+  }
 
     return (
 
@@ -49,7 +65,15 @@ const Contact = () => {
             <div className="contact-form"> 
             
               <div>
-                <form id="contact_form" className="contact-form" method="post" onSubmit={handleSubmit}>
+                <form id="contact_form" 
+                className="contact-form" 
+               
+                 action={FORM_ENDPOINT}
+                  onSubmit={handleSubmit}
+                  method="POST"
+                  target="_blank"
+                  ref={formElement}
+                >
                 <ul className="row">
                   <li className="col-sm-6">
                     <label>*NAME
