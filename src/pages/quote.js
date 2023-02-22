@@ -1,32 +1,66 @@
 import React, { useState } from "react";
 import Container from 'react-bootstrap/Container';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import axios from 'axios';
+
 
 const Quote = () => {
-  const [formData, setFormData] = useState({
-  name: "",
-    email: "",
-    company: "",
-    country: "",
-    phone: "",
-    industry: "",
-    serviceRequired: "",
-    estimatedTurnaround: "",
-    budget: "",
-    description: ""
-  });
-
-  const handleChange = (event) => {
-    setFormData({ ...formData, [event.target.name]: event.target.value });
-  };
-
+  
 const [estimatedTurnaround, setTurnaround] = useState(''); 
-
 const [serviceRequired, setServiceRequired] = useState(''); 
+const [country, setCountry] = useState(''); 
+
+const [name, setName] = useState('');
+const [email, setEmail] = useState('');
+const [company, setCompany] = useState('');
+const [phone, setPhone] = useState('');
+const [industry, setIndustry] = useState('');
+const [budget, setBudget] = useState('');
+const [description, setDescription] = useState('');
+  const [loading, setLoading] = useState(false);
+
+
+
+
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    console.log(formData);
+    console.log(name, email, company, phone, industry, budget, description, estimatedTurnaround, country, serviceRequired);
     // Submit the form data to an API or perform any other action
+
+    if (!name || !email || !phone || !company) {
+      return toast.error('Please fill name, email, phone and company name');
+    }
+    try {
+      setLoading(true);
+      const { data } =  axios.post(`https://quote-api-one.vercel.app/`, {
+        name, email, company, phone, industry, budget, description, estimatedTurnaround, country, serviceRequired,
+      });
+      setLoading(false);
+      toast.success(data.message);
+    } catch (err) {
+      setLoading(false);
+      toast.error(
+        err.response && err.response.data.message
+          ? err.response.data.message
+          : err.message
+      );
+    }
+
+
+
+
+    setTurnaround('');
+    setServiceRequired('');
+    setCountry('');
+    setName('');
+    setEmail('');
+    setCompany('');
+    setPhone('');
+    setIndustry('');
+    setBudget('');
+    setDescription('');
   };
 
     return (
@@ -49,6 +83,7 @@ const [serviceRequired, setServiceRequired] = useState('');
      
         
           
+      <ToastContainer position="bottom-center" limit={1} />
           <div className="col-md-8">
             <h3 className="font-alegreya margin-top-50">REQUEST A QUOTE</h3>
             <div className="contact-form"> 
@@ -68,8 +103,8 @@ const [serviceRequired, setServiceRequired] = useState('');
                     name="name" 
                     id="name" 
                     className="form-control required" 
-                    value={formData.name}
-                    onChange={handleChange} 
+                    value={name}
+                    onChange={event => setName(event.target.value)} 
                     placeholder="John Doe" 
                    />
                   </div>
@@ -79,8 +114,8 @@ const [serviceRequired, setServiceRequired] = useState('');
                     name="email" 
                     id="email" 
                     className="form-control required" 
-                    value={formData.email}
-                    onChange={handleChange}
+                    value={email}
+                    onChange={event => setEmail(event.target.value)}
                     placeholder="user@company.com" />
                   </div>
                   <div className="col-6 form-group">
@@ -89,14 +124,17 @@ const [serviceRequired, setServiceRequired] = useState('');
                     name="phone" 
                     id="phone" 
                     className="form-control required" 
-                    value={formData.phone}
-                    onChange={handleChange} 
+                    value={phone}
+                    onChange={event => setPhone(event.target.value)} 
                     placeholder="011-234-5678" />
                   </div>
                   <div className="col-6 form-group">
                     <label>Country:</label>
                     <select className="form-select required" 
                     name="country" 
+
+                     value={country} 
+                      onChange={e => setCountry(e.target.value)}
                     id="country">
                       <option value="" selected>-- Select One --</option>
                       <option value="AF">Afghanistan</option>
@@ -352,8 +390,8 @@ const [serviceRequired, setServiceRequired] = useState('');
                     name="company" 
                     id="company" 
                     className="form-control" 
-                    value={formData.company} 
-                    onChange={handleChange}
+                    value={company} 
+                    onChange={event => setCompany(event.target.value)}
                     placeholder="Company Inc." 
                     />
                   </div>
@@ -363,8 +401,8 @@ const [serviceRequired, setServiceRequired] = useState('');
                     name="industry" 
                     id="industry"
                   className="form-control" 
-                      value={formData.industry}
-                      onChange={handleChange}
+                      value={industry}
+                      onChange={event => setIndustry(event.target.value)}
                     placeholder="Aviation/Medicine/Marketing/Retail" 
                    />
                   </div>
@@ -404,7 +442,6 @@ const [serviceRequired, setServiceRequired] = useState('');
                       <option value="7 to 15 Days">7 to 15 Days</option>
                       <option value="Within a Month">Within a Month</option>
                       <option value="1 to 3 Months">1 to 3 Months</option>
-                      value={formData.estimatedTurnaround}
                     </select>
                   </div>
                   <div className="w-100"></div>
@@ -413,8 +450,8 @@ const [serviceRequired, setServiceRequired] = useState('');
                     <input type="text"
                     name="budget" 
                     id="budget"
-                    value={formData.budget}
-                    onChange={handleChange} 
+                    value={budget}
+                    onChange={event => setBudget(event.target.value)} 
                     />
                   </div>
                 
@@ -426,14 +463,16 @@ const [serviceRequired, setServiceRequired] = useState('');
                     className="form-control" 
                     cols="30" 
                     rows="8"
-                    value={formData.description}
-                    onChange={handleChange}
+                    value={description}
+                    onChange={event => setDescription(event.target.value)}
                     >
                     </textarea>
                   </div>
                
                   <div className="col-12">
-                    <button type="submit" name="submit" className="btn btn-secondary">Send Quote</button>
+                     <button disabled={loading} type="submit">
+              {loading ? 'Sending...' : 'Request Quote'}
+            </button>
                   </div>
 
                   <input type="hidden" name="prefix" value="" />
