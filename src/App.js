@@ -3,8 +3,6 @@ import React from 'react';
 import Home  from './pages/index';
 import About  from './pages/about';
 import Services  from './pages/services';
-import Blog  from './pages/blog';
-import Posts  from './pages/posts';
 import Quote  from './pages/quote';
 import Contact  from './pages/contact';
 import Twitter  from './pages/twitter';
@@ -37,8 +35,6 @@ return (
           <Route exact path="/" element={<Home />}/>
           <Route path="/about" element={<About />}/>
           <Route path="/services" element={<Services />}/>
-          <Route path="/blog" element={<Blog />}/>
-        <Route path='/posts/:id' component={Posts} />
           <Route path="/quote" element={<Quote />}/>
           <Route path="/contact" element={<Contact />}/>
           <Route path="/twitter" element={<Twitter />}/>
