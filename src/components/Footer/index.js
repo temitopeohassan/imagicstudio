@@ -56,9 +56,9 @@ Founded in 2004, we have over a decade of experience in helping businesses of al
             <div className="news-letter">
 				
         <ul className="personal-info">
-              <li> <FaMapMarker />Suite D222 Ikota Shopping Complex,  
+              <li> <FaMapMarker /> Suite D222 Ikota Shopping Complex,  
                 Ajah, Ibeju-Lekki, Lagos</li>
-              <li> <FaEnvelope />hello@imagicstudio.co</li>
+              <li> <FaEnvelope /> hello@imagicstudio.co</li>
               <li><FaPhone /> (+234)09112972377 </li>
             </ul>
 				<ul className="social_icons aling-left">

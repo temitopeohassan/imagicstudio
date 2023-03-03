@@ -36,7 +36,7 @@ function ProcessSection() {
           <li className="col-sm-3">
             <div className="icon"> <img src={flowIcon4} alt="" /> </div>
             <h6>Deploy</h6>
-            <p>After adequate testin we launch the solution </p>
+            <p>After adequate testing we launch the solution </p>
           </li>
         </ul>
       </div>
