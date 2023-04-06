@@ -26,7 +26,7 @@ const [message, setMessage] = useState('');
     }
     try {
       setLoading(true);
-      const { data } =  axios.post(`http://localhost:5000/`, {
+      const { data } =  axios.post(`https://contact-api-vert.vercel.app/`, {
         fullName, email, phone, subject, message,
       });
       setLoading(false);
