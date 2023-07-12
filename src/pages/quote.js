@@ -34,7 +34,7 @@ const [description, setDescription] = useState('');
     }
     try {
       setLoading(true);
-      const { data } =  axios.post(`https://quote-api-one.vercel.app/`, {
+      const { data } =  axios.post(`/public/servers/quote`, {
         name, email, company, phone, industry, budget, description, estimatedTurnaround, country, serviceRequired,
       });
       setLoading(false);
