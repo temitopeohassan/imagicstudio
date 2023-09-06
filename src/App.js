@@ -12,7 +12,8 @@ import Privacy  from './pages/privacy';
 import Terms  from './pages/terms';
 import Header from "./components/Header";
 import ScrollToTop from './components/ScrollToTop';
-
+import BlogHome from './pages/bloghome';
+import Blog from './pages/Blog/index';
 import Footer from "./components/Footer";
 
 
@@ -42,6 +43,8 @@ return (
           <Route path="/instagram" element={<Instagram />}/>
           <Route path="/privacy" element={<Privacy />}/>
           <Route path="/terms" element={<Terms />}/>
+          <Route path = "/blog" element = {<BlogHome />} />
+          <Route path='/blog/:id' element={Blog} />
 
 
 
