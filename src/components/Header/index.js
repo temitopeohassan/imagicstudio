@@ -24,6 +24,7 @@ const Header = () => {
             <li><Link to="/about"> ABOUT </Link></li>
             <li><Link to="/services"> SERVICES </Link></li>
             <li><Link to="/quote"> QUOTE</Link></li>
+            <li><Link to="/blog"> Blog</Link></li>
             <li><Link to="/contact"> CONTACT</Link></li>
             
             
