@@ -26,7 +26,7 @@ const [message, setMessage] = useState('');
     }
     try {
       setLoading(true);
-      const { data } =  axios.post(`https://contact-api-vert.vercel.app/`, {
+      const { data } =  axios.post(`https://contact-api-vert.vercel.app/api/contact/`, {
         fullName, email, phone, subject, message,
       });
       setLoading(false);
@@ -34,9 +34,7 @@ const [message, setMessage] = useState('');
     } catch (err) {
       setLoading(false);
       toast.error(
-        err.response && err.response.data.message
-          ? err.response.data.message
-          : err.message
+        
       );
     }
 
