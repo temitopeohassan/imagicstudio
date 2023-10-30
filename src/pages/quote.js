@@ -34,7 +34,7 @@ const [description, setDescription] = useState('');
     }
     try {
       setLoading(true);
-      const { data } =  axios.post(`/public/servers/quote`, {
+      const { data } =  axios.post(`http://localhost:5000/api/quote/`, {
         name, email, company, phone, industry, budget, description, estimatedTurnaround, country, serviceRequired,
       });
       setLoading(false);

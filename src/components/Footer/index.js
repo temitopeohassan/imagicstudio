@@ -4,6 +4,7 @@ import  '../../assets/css/main.css';
 import  '../../assets/css/style.css';
 import { Link } from 'react-router-dom';
 import { FaInstagram } from 'react-icons/fa';
+import { FaLinkedin } from 'react-icons/fa';
 import { FaFacebookF } from 'react-icons/fa';
 import { FaTwitter } from 'react-icons/fa';
 import { FaMapMarker } from 'react-icons/fa';
@@ -41,8 +42,7 @@ Founded in 2004, we have over a decade of experience in helping businesses of al
             <li><Link to="/">HOME</Link></li>
             <li><Link to="/about"> ABOUT </Link></li>
             <li><Link to="/services"> SERVICES </Link></li>
-            <li><Link to="/quote"> QUOTE</Link></li>
-            <li><Link to="/blog"> BLOG </Link></li>
+            <li><Link to="/blog" target="_blank" rel="noreferrer"> BLOG </Link></li>
             <li><Link to="/contact"> CONTACT</Link></li>
             </ul>
             </p>
@@ -76,6 +76,12 @@ Founded in 2004, we have over a decade of experience in helping businesses of al
 							<li>
 								<Link to="/twitter" target="_blank" rel="noreferrer" title="Twitter">
 									<FaTwitter />
+								</Link>
+							</li>
+              
+              <li>
+								<Link to="/linkedin" target="_blank" rel="noreferrer" title="Linkedin">
+									<FaLinkedin />
 								</Link>
 							</li>
             </ul>

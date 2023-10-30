@@ -6,14 +6,14 @@ import Services  from './pages/services';
 import Quote  from './pages/quote';
 import Contact  from './pages/contact';
 import Twitter  from './pages/twitter';
+import Linkedin  from './pages/linkedin';
 import Facebook  from './pages/facebook';
 import Instagram  from './pages/instagram';
 import Privacy  from './pages/privacy';
 import Terms  from './pages/terms';
 import Header from "./components/Header";
 import ScrollToTop from './components/ScrollToTop';
-import BlogHome from './pages/bloghome';
-import Blog from './pages/Blog/index';
+import Blog from './pages/blog';
 import Footer from "./components/Footer";
 
 
@@ -41,10 +41,10 @@ return (
           <Route path="/twitter" element={<Twitter />}/>
           <Route path="/facebook" element={<Facebook />}/>
           <Route path="/instagram" element={<Instagram />}/>
+          <Route path="/linkedin" element={<Linkedin />}/>
           <Route path="/privacy" element={<Privacy />}/>
           <Route path="/terms" element={<Terms />}/>
-          <Route path = "/blog" element = {<BlogHome />} />
-          <Route path='/blog/:id' element={Blog} />
+          <Route path = "/blog" element = {<Blog />} />
 
 
 
