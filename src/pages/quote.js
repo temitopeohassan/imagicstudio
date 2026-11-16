@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import Container from 'react-bootstrap/Container';
+import { Link } from 'react-router-dom';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import axios from 'axios';
+import '../assets/css/theme.css';
 
 
 const Quote = () => {
@@ -65,72 +66,55 @@ const [description, setDescription] = useState('');
 
     return (
 
-        <>
-  <section className="sub-banner">
-    <div className="container">
-      <div className="position-center-center">
-        <h2>Request A Quote</h2>
-      
-
-      </div>
+        <div className="img-root">
+  <section className="imbanner">
+    <div className="img-container">
+      <span className="img-eyebrow img-eyebrow--on-ink">Request a quote</span>
+      <h1>Tell us about the project. We'll send back real numbers.</h1>
+      <p className="imbanner-crumbs"><Link to="/">Home</Link> / Quote</p>
     </div>
   </section>
- <div id="content"> 
-  <Container>
-    <section className="contact-us light-gray-bg">
-      <div className="container-fluid">
-        <div className="row">
-     
-        
-          
+
+  <section className="img-section img-section--white">
+    <div className="img-container">
       <ToastContainer position="bottom-center" limit={1} />
-          <div className="col-md-8">
-            <h3 className="font-alegreya margin-top-50">REQUEST A QUOTE</h3>
-            <div className="contact-form"> 
-            
-             
-             <div className="row">
-              <div className="col-lg-6">
-                <form className="row" id="freelance-quote" onSubmit={handleSubmit}>
-                  <div className="form-process">
-                    <div className="css3-spinner">
-                      <div className="css3-spinner-scaler"></div>
-                    </div>
-                  </div>
-                  <div className="col-12 form-group">
-                    <label>Name:</label>
+      <div className="imform-shell">
+        <div>
+          <form id="freelance-quote" onSubmit={handleSubmit}>
+                  <div className="imform-row">
+                  <div className="imform-group">
+                    <label>Name</label>
                    <input type="text" 
                     name="name" 
                     id="name" 
-                    className="form-control required" 
                     value={name}
                     onChange={event => setName(event.target.value)} 
                     placeholder="John Doe" 
                    />
                   </div>
-                  <div className="col-12 form-group">
-                    <label>Email:</label>
+                  <div className="imform-group">
+                    <label>Email</label>
                     <input type="email" 
                     name="email" 
                     id="email" 
-                    className="form-control required" 
                     value={email}
                     onChange={event => setEmail(event.target.value)}
                     placeholder="user@company.com" />
                   </div>
-                  <div className="col-6 form-group">
-                    <label>Phone:</label><br />
+                  </div>
+                  <div className="imform-row">
+                  <div className="imform-group">
+                    <label>Phone</label>
                     <input type="text" 
                     name="phone" 
                     id="phone" 
-                    className="form-control required" 
                     value={phone}
                     onChange={event => setPhone(event.target.value)} 
                     placeholder="011-234-5678" />
                   </div>
-                  <div className="col-6 form-group">
-                    <label>Country:</label>
-                    <select className="form-select required" 
+                  <div className="imform-group">
+                    <label>Country</label>
+                    <select 
                     name="country" 
 
                      value={country} 
@@ -384,31 +368,33 @@ const [description, setDescription] = useState('');
                       
                     </select>
                   </div>
-                  <div className="col-6 form-group">
-                    <label>Company Name:</label><br />
+                  </div>
+                  <div className="imform-row">
+                  <div className="imform-group">
+                    <label>Company name</label>
                     <input type="text" 
                     name="company" 
                     id="company" 
-                    className="form-control" 
                     value={company} 
                     onChange={event => setCompany(event.target.value)}
                     placeholder="Company Inc." 
                     />
                   </div>
-                  <div className="col-6 form-group">
-                    <label>Industry:</label>
+                  <div className="imform-group">
+                    <label>Industry</label>
                     <input type="text" 
                     name="industry" 
                     id="industry"
-                  className="form-control" 
                       value={industry}
                       onChange={event => setIndustry(event.target.value)}
                     placeholder="Aviation/Medicine/Marketing/Retail" 
                    />
                   </div>
-                  <div className="col-6 form-group">
-                    <label>Service Required:</label>
-                    <select className="form-select required" 
+                  </div>
+                  <div className="imform-row">
+                  <div className="imform-group">
+                    <label>Service required</label>
+                    <select 
                     name="serviceRequired" 
                     value={serviceRequired} 
                     defaultValue="" 
@@ -428,9 +414,9 @@ const [description, setDescription] = useState('');
                       <option value="Digital Consultancy">Digital Consultancy</option>
                     </select>
                   </div>
-                  <div className="col-6 form-group">
-                    <label>Expected Turnaround:</label>
-                    <select className="form-select required" 
+                  <div className="imform-group">
+                    <label>Expected turnaround</label>
+                    <select 
                     name="estimatedTurnaround"  
                     defaultValue=""
                      value={estimatedTurnaround} 
@@ -444,61 +430,53 @@ const [description, setDescription] = useState('');
                       <option value="1 to 3 Months">1 to 3 Months</option>
                     </select>
                   </div>
-                  <div className="w-100"></div>
-                  <div className="col-12 form-group">
-                    <label>Estimate Budget:</label>
+                  </div>
+                  <div className="imform-group">
+                    <label>Estimated budget</label>
                     <input type="text"
                     name="budget" 
                     id="budget"
                     value={budget}
                     onChange={event => setBudget(event.target.value)} 
+                    placeholder="e.g. ₦500,000 – ₦1,000,000"
                     />
                   </div>
                 
-                  <div className="col-12 form-group">
-                    <label>Project Description:</label>
+                  <div className="imform-group">
+                    <label>Project description</label>
                     <textarea 
                     name="description" 
                     id="additional-notes" 
-                    className="form-control" 
                     cols="30" 
                     rows="8"
                     value={description}
                     onChange={event => setDescription(event.target.value)}
+                    placeholder="What are you trying to build, and what does success look like?"
                     >
                     </textarea>
                   </div>
                
-                  <div className="col-12">
-                     <button disabled={loading} type="submit">
-              {loading ? 'Sending...' : 'Request Quote'}
-            </button>
-                  </div>
+                  <button disabled={loading} type="submit" className="img-btn img-btn--gold imform-submit">
+                    {loading ? 'Sending…' : 'Request quote'}
+                  </button>
 
                   <input type="hidden" name="prefix" value="" />
                 </form>
               </div>
 
-              <div className="col-lg-6 ps-lg-5">
-              <p>Thank you for your interest in iMagic Studio. We are a full-service digital marketing and software development company based in Nigeria, offering a wide range of services to help businesses grow their online presence and achieve their goals.</p>
-                   <div className="w-100">
-                  <p>To receive a quote for your project, please fill out the form with as much information as possible. Our team will review your request and get back to you promptly with a detailed quote.</p>
-                    </div>
-
+              <div className="imform-side">
+                <h4>What happens next</h4>
+                <ol>
+                  <li>We review your project details and service needs.</li>
+                  <li>You'll hear back from our team with a scoped quote and realistic timeline.</li>
+                  <li>If it's a fit, we schedule a kickoff call to start discovery.</li>
+                </ol>
               </div>
-            </div>
-            </div>
-          </div>
-        </div>
       </div>
-    </section>
-  </Container>
+    </div>
+  </section>
 </div>
-        </>
-
-    
-
-     );
+    );
 
     };
 

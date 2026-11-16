@@ -1,47 +1,53 @@
-import Banner1 from '../../assets/images/icon-1.png';
-import Banner2 from '../../assets/images/icon-2.png';
-import Banner3 from '../../assets/images/icon-3.png';
-import Banner4 from '../../assets/images/icon-4.png';
+import '../../assets/css/theme.css';
+
+const PILLARS = [
+  {
+    n: 'WEB',
+    title: 'Website Design & Development',
+    body: 'Custom-built, responsive sites designed around how your customers actually browse and buy — not a template with your logo dropped in.',
+  },
+  {
+    n: 'GROWTH',
+    title: 'Digital Marketing',
+    body: 'SEO, social, paid search, and email working from one strategy, so traffic converts instead of just showing up in an analytics dashboard.',
+  },
+  {
+    n: 'CONTENT',
+    title: 'Writing Services',
+    body: 'Copy, content, and blog writing from people who understand your market — built to move a reader from curious to convinced.',
+  },
+  {
+    n: 'STRATEGY',
+    title: 'Digital Consultancy',
+    body: 'Not sure where to start? We map the digital landscape for your business and hand you a plan you can actually execute.',
+  },
+];
 
 function WelcomeSection() {
   return (
-     <>
- <section className="light-gray-bg solution padding-top-100 padding-bottom-100">
-      <div className="container"> 
-        
+    <section className="img-root img-section img-section--white">
+      <div className="img-container">
+        <div className="img-section-head">
+          <span className="img-eyebrow">Welcome to iMagic Studio</span>
+          <h2>A full-service team, not a list of freelancers</h2>
+          <p>
+            We're a digital marketing and software development studio based in Lagos,
+            helping businesses grow their online presence and ship real products —
+            without managing four separate vendors to do it.
+          </p>
+        </div>
 
-        <div className="heading-block text-center margin-bottom-80">
-          <h2>Welcome To iMagic Studio</h2>
-          <span>iMagic Studio is a full-service digital marketing and software development company based in Nigeria. We offer a wide range of services to help businesses grow their online presence and achieve their goals</span> </div>
-        <ul className="row text-center">
-          
-
-          <li className="col-md-3"> <img src={Banner1} alt="" />
-            <h6>Website Design & Development</h6>
-            <p>We design and develop custom websites that are tailored to the specific needs of your business. We use the latest technologies and design principles to create beautiful, responsive, and user-friendly websites.</p>
-          </li>
-          
-
-          <li className="col-md-3"> <img src={Banner2} alt="" />
-            <h6>Digital Marketing</h6>
-            <p>We provide a range of digital marketing services including search engine optimization (SEO), social media marketing, pay-per-click advertising, email marketing, and more.</p>
-          </li>
-          
-
-          <li className="col-md-3"> <img src={Banner3} alt="" />
-            <h6>Writing Services</h6>
-            <p>We provide a range of writing services, including content creation, copywriting, blog writing, and more. Our team of experienced writers can help you create high-quality, engaging content that resonates with your audience.</p>
-          </li>
-          
-
-          <li className="col-md-3"> <img src={Banner4} alt="" />
-            <h6>Digital Consultancy</h6>
-            <p>We provide digital consultancy services to help businesses understand the digital landscape and develop strategies to achieve their goals.  </p>
-          </li>
-        </ul>
+        <div className="impillars">
+          {PILLARS.map((p) => (
+            <div className="impillar" key={p.n}>
+              <span className="impillar-num">{p.n}</span>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
-    </>
   );
 }
 

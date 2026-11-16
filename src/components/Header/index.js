@@ -1,41 +1,40 @@
-import Container from 'react-bootstrap/Container';
-import  '../../assets/css/responsive.css';
-import  '../../assets/css/main.css';
-import  '../../assets/css/style.css';
-import Logo from '../../assets/images/logo.png';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-
+import '../../assets/css/theme.css';
 
 const Header = () => {
-
+  const [open, setOpen] = useState(false);
 
   return (
-    <>
+    <header className="img-root imh-header">
+      <div className="imh-bar">
+        <Link to="/" className="imh-logo" onClick={() => setOpen(false)}>
+          <span className="imh-logo-mark" />
+          iMagic<span> Studio</span>
+        </Link>
 
-  <header className="header coporate-header">
-    <div className="sticky">
-      <Container>
-        <div className="logo"> <Link to="/"><img src={Logo} alt="" /></Link> </div>
-        
-  
-        <nav>
-          <ul id="ownmenu" className="ownmenu">
-            <li><Link to="/">HOME</Link></li>
-            <li><Link to="/about"> ABOUT </Link></li>
-            <li><Link to="/services"> SERVICES </Link></li>
-            <li><Link to="/blog" target="_blank" rel="noreferrer"> Blog</Link></li>
-            <li><Link to="/contact"> CONTACT</Link></li>
-            
-            
-          </ul>
+        <nav className={`imh-nav${open ? ' open' : ''}`}>
+          <Link to="/" onClick={() => setOpen(false)}>Home</Link>
+          <Link to="/about" onClick={() => setOpen(false)}>About</Link>
+          <Link to="/services" onClick={() => setOpen(false)}>Services</Link>
+          <Link to="/blog" onClick={() => setOpen(false)}>Blog</Link>
+          <Link to="/contact" onClick={() => setOpen(false)}>Contact</Link>
+          <Link to="/quote" onClick={() => setOpen(false)} className="img-btn img-btn--gold" style={{ marginLeft: 8 }}>
+            Request a quote
+          </Link>
         </nav>
-      </Container>
-    </div>
-  </header>
-  
-   
-    </>
-  )
-}
 
-export default Header
+        <button
+          className="imh-toggle"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? '✕' : '☰'}
+        </button>
+      </div>
+    </header>
+  );
+};
+
+export default Header;

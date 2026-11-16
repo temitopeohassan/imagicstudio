@@ -1,2 +1,0 @@
-# imagistudio
-iMagic Studio Website

@@ -1,109 +1,98 @@
-import React  from 'react';
-import process from "../assets/images/process.jpg";
-import services from "../assets/images/services.jpg";
-import spacer from "../assets/images/spacer.jpg";
+import '../assets/css/theme.css';
+import { Link } from 'react-router-dom';
+
+const SERVICES = [
+  {
+    tag: 'GROWTH',
+    title: 'Digital Marketing',
+    body: 'SEO, social media marketing, pay-per-click advertising, and email campaigns run from one strategy — so every channel is pulling toward the same goal instead of competing for budget.',
+  },
+  {
+    tag: 'WEB',
+    title: 'Website Design & Development',
+    body: 'Custom websites built on modern technology and tailored to your business, not a recycled theme. Fast, responsive, and designed to convert visitors into customers.',
+  },
+  {
+    tag: 'SOFTWARE',
+    title: 'Software Development',
+    body: 'Custom applications for businesses of any size, across healthcare, finance, retail, and beyond — built around your workflow instead of forcing you into someone else\'s.',
+  },
+  {
+    tag: 'MOBILE',
+    title: 'Mobile App Development',
+    body: 'iOS and Android apps designed around what your business actually needs them to do, from first wireframe to app store release.',
+  },
+  {
+    tag: 'COMMERCE',
+    title: 'E-commerce Solutions',
+    body: 'Online stores and mobile commerce experiences built to handle real transaction volume, tailored to how your customers actually shop.',
+  },
+  {
+    tag: 'WEB3',
+    title: 'Blockchain Development',
+    body: 'Smart contracts, decentralized applications, and NFTs built by developers who understand both the technology and the business case for using it.',
+  },
+  {
+    tag: 'CONTENT',
+    title: 'Writing Services',
+    body: 'Content creation, copywriting, and blog writing from a team that researches your market first — so the words sound like they know your customer.',
+  },
+  {
+    tag: 'MEDIA',
+    title: 'Audio Visual Production',
+    body: 'Video, animation, and audio production that gives your brand a professional presence wherever your audience is watching.',
+  },
+  {
+    tag: 'STRATEGY',
+    title: 'Digital Consultancy & Design',
+    body: 'From understanding the digital landscape to logos, brochures, and flyers — strategy and design work that gives you a plan and the assets to execute it.',
+  },
+];
 
 const Services = () => {
-
-    return (
-
-        <>
-  <section className="sub-banner">
-    <div className="container">
-      <div className="position-center-center">
-        <h2>Services</h2>
-      
-
-      </div>
-    </div>
-  </section>
-  <div id="content"> 
-  <section className="intro padding-top-100 padding-bottom-100">
-      <div className="container"> 
-      
-        <div className="heading-block text-center margin-bottom-80">
-          <h2>What We Do</h2>
-          <span>Do you want to improve the online visibility of your brand and  to your website?</span> </div>
-        
-      
-        <div className="row">
-          <div className="col-md-6"> 
-            
-            <div className="heading-block text-left margin-bottom-20">
-              <h2>We Improve your online performance</h2>
-              <p>iMagic Studio is a full-service digital marketing and software development company based in Nigeria. We offer a wide range of services to help businesses grow their online presence and achieve their goals.
-</p><p>Our services include:
-</p>
-            </div>
-    
-            <ul className="row list-what-we">
-              <li className="col-sm-6">
-                <h6>Digital Marketing</h6>
-                <hr/>
-                <p>We provide a range of digital marketing services including search engine optimization (SEO), social media marketing, pay-per-click advertising, email marketing, and more.</p>
-              </li>
-              <li className="col-sm-6">
-                <h6>Website Design & Development</h6>
-                <hr/>
-                <p>We design and develop custom websites that are tailored to the specific needs of your business. We use the latest technologies and design principles to create beautiful, responsive, and user-friendly websites.</p>
-              </li>
-              <li className="col-sm-6">
-                <h6>Software Development</h6>
-                <hr/>
-                <p>We specialize in developing custom software applications for businesses of all sizes. We have experience in developing applications for various industries, including healthcare, finance, retail, and more.</p>
-              </li>
-              <li className="col-sm-6">
-                <h6>Mobile App Development</h6>
-                <hr/>
-                <p>We design and develop mobile apps for iOS and Android platforms, that are tailored to the specific needs of your business.</p>
-              </li>
-                   <li className="col-sm-6">
-                <h6>E-commerce Solutions</h6>
-                <hr/>
-                <p>We design and develop e-commerce websites and mobile apps that are tailored to the specific needs of your business.</p>
-              </li>
-                <li className="col-sm-6">
-                <h6>Blockchain Development</h6>
-                <hr/>
-                <p>Our team of experienced blockchain developers can help you create smart contracts, develop decentralized applications, and create non-fungible tokens (NFTs) to meet your business needs.
-</p>
-              </li>
-              <li className="col-sm-6">
-                <h6>Writing Services</h6>
-                <hr/>
-                <p>We provide a range of writing services, including content creation, copywriting, blog writing, and more. Our team of experienced writers can help you create high-quality, engaging content that resonates with your audience.</p>
-              </li>
-            
-                   <li className="col-sm-6">
-                <h6>Audio Visual Production Services</h6>
-                <hr/>
-                <p>We provide audio and visual production services to help you create engaging, high-quality videos, animations, and other audio-visual content.</p>
-              </li>
-              <li className="col-sm-6">
-                <h6>Digital Consultancy</h6>
-                <hr/>
-                <p>We provide digital consultancy services to help businesses understand the digital landscape and develop strategies to achieve their goals.
-Graphic Design: We create visually appealing graphics and design elements for your business, such as logos, brochures, flyers, and more.</p>
-              </li>
-            
-           
-            
-            </ul>
-            <p>We are committed to providing high-quality services to our clients and we strive to exceed their expectations. If you are looking for a digital marketing and software development company in Nigeria, look no further than iMagic Studio.</p>
-          </div>
-          
-       
-          <div className="col-md-6"> <img className="img-responsive" src={services} alt=" "/><img className="img-responsive" src={spacer} alt=" "/> <img className="img-responsive" src={process} alt=" "/>  </div>
+  return (
+    <div className="img-root">
+      <section className="imbanner">
+        <div className="img-container">
+          <span className="img-eyebrow img-eyebrow--on-ink">Services</span>
+          <h1>Nine disciplines. One studio to run point on all of them.</h1>
+          <p className="imbanner-crumbs"><Link to="/">Home</Link> / Services</p>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section className="img-section img-section--white">
+        <div className="img-container">
+          <div className="img-section-head">
+            <span className="img-eyebrow">What we do</span>
+            <h2>Everything it takes to grow your online presence</h2>
+            <p>
+              iMagic Studio is a full-service digital marketing and software development
+              studio based in Nigeria. Pick one service or combine several — the same team
+              stays accountable for all of it.
+            </p>
+          </div>
+
+          <div className="imservice-grid">
+            {SERVICES.map((s) => (
+              <div className="imservice-card" key={s.title}>
+                <span className="imservice-tag">{s.tag}</span>
+                <h4>{s.title}</h4>
+                <p>{s.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ marginTop: 48, textAlign: 'center' }}>
+            <p style={{ color: 'var(--muted-on-paper)', marginBottom: 24 }}>
+              Not sure which of these your project needs? Tell us what you're trying to
+              achieve and we'll recommend a scope.
+            </p>
+            <Link to="/quote" className="img-btn img-btn--ghost-on-paper">Request a quote</Link>
+          </div>
+        </div>
+      </section>
     </div>
-        </>
-
-    
-
-     );
-
-    };
+  );
+};
 
 export default Services;

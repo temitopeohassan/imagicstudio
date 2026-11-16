@@ -1,33 +1,24 @@
 import React  from 'react';
 import { Link } from 'react-router-dom';
+import '../assets/css/theme.css';
 
 
 const Privacy = () => {
 
     return (
 
-        <>
-        
-  <section className="page-name  mb-xs-20 mb-md-25 mb-lg-65">
-			<div className="dark-line"></div>
-			<div className="page-name-content">
-				<div className="container">
-					<h1>Privacy Policy</h1>
-					<ul className="bread-crumbs">
-						<li><Link to="/">Home</Link></li>
-						<li><p>Privacy Policy</p></li>
-					</ul>
-				</div>
-				<img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" className="page-name__bg lazy" data-src="./img/page-name_bg.jpg" alt="bg" />
-			</div>
-		</section>
-        
-<section><div class="page">
+        <div className="img-root">
 
-<div class="translations-content-container">
-<div class="container">
-<div class="tab-content translations-content-item en visible" id="en">
-<h1>Privacy Policy</h1>
+  <section className="imbanner">
+    <div className="img-container">
+      <span className="img-eyebrow img-eyebrow--on-ink">Legal</span>
+      <h1>Privacy Policy</h1>
+      <p className="imbanner-crumbs"><Link to="/">Home</Link> / Privacy Policy</p>
+    </div>
+  </section>
+
+<div className="imlegal">
+<div className="tab-content translations-content-item en visible" id="en">
 <p>Last updated: October 16, 2022</p>
 <p>This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.</p>
 <p>We use Your Personal data to provide and improve the Service. By using the Service, You agree to the collection and use of information in accordance with this Privacy Policy.</p>
@@ -210,15 +201,8 @@ const Privacy = () => {
 </ul>
 </div>
 </div>
-</div>
 
-
-</div>
-
-</section>
-        </>
-
-    
+        </div>
 
      );
 

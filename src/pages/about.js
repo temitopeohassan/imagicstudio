@@ -1,98 +1,102 @@
-import React  from 'react';
-import  '../assets/css/responsive.css';
-import  '../assets/css/main.css';
-import  '../assets/css/style.css';
-import ipad from '../assets/images/ipad.jpg';
-import workFolowImg from '../assets/images/work-folow-img.jpg';
-import flowIcon1 from '../assets/images/flow-icon-1.png';
-import flowIcon2 from '../assets/images/flow-icon-2.png';
-import flowIcon3 from '../assets/images/flow-icon-3.png';
-import flowIcon4 from '../assets/images/flow-icon-4.png';
+import '../assets/css/theme.css';
+import { Link } from 'react-router-dom';
 
-
-
+const VALUES = [
+  {
+    tag: 'ONE TEAM',
+    title: 'End-to-end, not handed off',
+    body: 'The people who design your site are the same team who can market it and maintain it. Nothing gets lost in a handoff between vendors.',
+  },
+  {
+    tag: 'LAGOS-BASED',
+    title: 'Built for this market',
+    body: 'We work with businesses across Nigeria daily — we know the payment providers, the connectivity constraints, and the customers you\'re actually building for.',
+  },
+  {
+    tag: 'FORWARD-LOOKING',
+    title: 'From websites to Web3',
+    body: 'Same studio that builds your storefront can build the blockchain product next to it, when you\'re ready for it.',
+  },
+];
 
 const About = () => {
-
-    return (
-
-        <>
-     
-	 <section className="sub-banner">
-    <div className="container">
-      <div className="position-center-center">
-        <h2>About</h2>
-      
-      </div>
-    </div>
-  </section>
-  
-  <div id="content"> 
-	 <section className="front-page padding-top-100 padding-bottom-100">
-  <div className="container">
-    <div className="row">
-      <div className="col-md-6"> <img className="img-responsive margin-top-30" src={ipad} alt=" " /> </div>
-      <div className="col-md-6"> 
-        
-        <div className="heading-block text-left margin-bottom-20">
-          <h2>About Us</h2>
-			<p>iMagic Studio is a digital marketing and software development company based in Nigeria.</p>
-<p>Founded in 2004, we have over a decade of experience in helping businesses of all sizes to achieve their online goals. Our team of experts specializes in a wide range of services including website design and development, search engine optimization, social media marketing, and software development. </p>
-<p>With a passion for innovation and a commitment to delivering results, we work closely with our clients to understand their unique needs and develop effective strategies to help them succeed.</p>
-				<p>Whether you're looking to increase your online presence, drive more traffic to your website, or develop custom software solutions, iMagic Studio has the skills and expertise to help you achieve your goals.</p>
+  return (
+    <div className="img-root">
+      <section className="imbanner">
+        <div className="img-container">
+          <span className="img-eyebrow img-eyebrow--on-ink">About iMagic Studio</span>
+          <h1>Two decades of building for Nigerian businesses</h1>
+          <p className="imbanner-crumbs"><Link to="/">Home</Link> / About</p>
         </div>
-        
-        
-        
-        
+      </section>
+
+      <section className="img-section img-section--white">
+        <div className="img-container imabout-grid">
+          <div className="imabout-copy">
+            <span className="img-eyebrow">Our story</span>
+            <h2>Founded in 2004. Still solving the same problem.</h2>
+            <p>
+              iMagic Studio is a digital marketing and software development studio based in
+              Lagos, Nigeria. We started in 2004 helping local businesses get online — and
+              over the two decades since, that's grown into a full studio spanning web and
+              mobile development, digital marketing, e-commerce, and blockchain.
+            </p>
+            <p>
+              What hasn't changed is the approach: understand what a business actually needs
+              before recommending anything, and stay close enough to the work that
+              "launched" doesn't mean "done."
+            </p>
+            <p>
+              Whether you need to build an online presence from scratch, modernize an
+              existing one, or ship custom software your competitors don't have access to,
+              you're working with one accountable team from the first conversation to
+              post-launch support.
+            </p>
+            <div style={{ marginTop: 28 }}>
+              <Link to="/services" className="img-btn img-btn--ghost-on-paper">See our services</Link>
+            </div>
+          </div>
+
+          <div className="imstat-panel">
+            <div className="imstat-row">
+              <b>2004</b>
+              <span>Year founded, in Lagos</span>
+            </div>
+            <div className="imstat-row">
+              <b>20+</b>
+              <span>Years working with Nigerian businesses</span>
+            </div>
+            <div className="imstat-row">
+              <b>9</b>
+              <span>Disciplines: marketing, web, software, mobile, e-commerce, blockchain & more</span>
+            </div>
+            <div className="imstat-row">
+              <b>4</b>
+              <span>Steps in every engagement: discovery, design, develop, deploy</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="img-section img-section--paper">
+        <div className="img-container">
+          <div className="img-section-head">
+            <span className="img-eyebrow">Why iMagic Studio</span>
+            <h2>What working with one studio actually gets you</h2>
+          </div>
+          <div className="imvalues">
+            {VALUES.map((v) => (
+              <div className="imvalue" key={v.tag}>
+                <span className="imservice-tag">{v.tag}</span>
+                <h4>{v.title}</h4>
+                <p>{v.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
-  </div>
-  </div>
-</section>
-
-  <section className="flow-work padding-top-80 padding-bottom-80">
-      <div className="container"> 
-        
-
-        <div className="heading-block text-center margin-bottom-80">
-          <h2>Our Process </h2>
-          <span className="intro-style">We have adopted an easy to follow work flow  </span> </div>
-        <div className="text-center"> <img src={workFolowImg} alt=" " /> </div>
-        <ul className="row padding-left-50 padding-right-50">
-          <li className="col-sm-3">
-            <div className="icon"> <img src={flowIcon1} alt="" /> </div>
-          <h6>Discovery</h6>
-            <p>The initial thing to consider in the process is learning what the problem is, adequately defining the problem is a crucial first step </p>
-          </li>
-          <li className="col-sm-3">
-            <div className="icon"> <img src={flowIcon2} alt="" /> </div>
-            <h6>Design</h6>
-            <p>With this knowledge, we brainstorm ideas in search of what would be appropriate for the  specific situation  we are facing </p>
-          </li>
-          <li className="col-sm-3">
-            <div className="icon"> <img src={flowIcon3} alt="" /> </div>
-            <h6>Develop</h6>
-            <p>Which ever idea is selected and approved by the client is built and tested to ensure everything is working as it should   </p>
-          </li>
-          <li className="col-sm-3">
-            <div className="icon"> <img src={flowIcon4} alt="" /> </div>
-            <h6>Deploy</h6>
-            <p>After adequate testing we launch the solution </p>
-          </li>
-        </ul>
-      </div>
-    </section>
-    
-
-
-			
-</div>
-        </>
-
-    
-
-     );
-
-    };
+  );
+};
 
 export default About;

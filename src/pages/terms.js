@@ -1,31 +1,23 @@
 import React  from 'react';
 import { Link } from 'react-router-dom';
+import '../assets/css/theme.css';
 
 
 const Terms = () => {
 
     return (
 
-        <>
-        
-  <section className="page-name  mb-xs-20 mb-md-25 mb-lg-65">
-			<div className="dark-line"></div>
-			<div className="page-name-content">
-				<div className="container">
-					<h1>Terms Of Use</h1>
-					<ul className="bread-crumbs">
-						<li><Link to="/">Home</Link></li>
-						<li><p>Terms Of Use</p></li>
-					</ul>
-				</div>
-				<img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" className="page-name__bg lazy" data-src="./img/page-name_bg.jpg" alt="bg" />
-			</div>
-		</section>
-        <section><div class="wrapper">
-<div class="page">
-<div class="container">
-<div class="row">
-<div class="col-md-12">
+        <div className="img-root">
+
+  <section className="imbanner">
+    <div className="img-container">
+      <span className="img-eyebrow img-eyebrow--on-ink">Legal</span>
+      <h1>Terms of Use</h1>
+      <p className="imbanner-crumbs"><Link to="/">Home</Link> / Terms of Use</p>
+    </div>
+  </section>
+
+<div className="imlegal">
 <h2><strong>Terms and Conditions</strong></h2>
 <p>Welcome to mainlanklan.com.ng!</p>
 <p>These terms and conditions outline the rules and regulations for the use of MainLanKlan Entertainment's Website, located at https://www.mainlanklan.com.ng.</p>
@@ -108,14 +100,8 @@ const Terms = () => {
 <hr />
 
 </div>
-</div>
-</div>
-</div>
-</div></section>
 
-        </>
-
-    
+        </div>
 
      );
 
