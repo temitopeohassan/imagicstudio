@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import '../../assets/css/theme.css';
+import logo from '../../assets/images/logo.png';
 
 const Header = () => {
   const [open, setOpen] = useState(false);
@@ -9,8 +10,7 @@ const Header = () => {
     <header className="img-root imh-header">
       <div className="imh-bar">
         <Link to="/" className="imh-logo" onClick={() => setOpen(false)}>
-          <span className="imh-logo-mark" />
-          iMagic<span> Studio</span>
+          <img src={logo} alt="iMagic Studios" />
         </Link>
 
         <nav className={`imh-nav${open ? ' open' : ''}`}>
@@ -19,7 +19,7 @@ const Header = () => {
           <Link to="/services" onClick={() => setOpen(false)}>Services</Link>
           <Link to="/blog" onClick={() => setOpen(false)}>Blog</Link>
           <Link to="/contact" onClick={() => setOpen(false)}>Contact</Link>
-          <Link to="/quote" onClick={() => setOpen(false)} className="img-btn img-btn--gold" style={{ marginLeft: 8 }}>
+          <Link to="/quote" onClick={() => setOpen(false)} className="img-btn img-btn--brand" style={{ marginLeft: 8 }}>
             Request a quote
           </Link>
         </nav>

@@ -138,7 +138,7 @@ const BlogPost = () => {
                 </p>
                 <a
                   href="mailto:hello@imagicstudio.co"
-                  className="img-btn img-btn--gold"
+                  className="img-btn img-btn--brand"
                   style={{ marginTop: 20, width: '100%', justifyContent: 'center' }}
                 >
                   Get in touch

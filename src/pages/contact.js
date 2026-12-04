@@ -20,7 +20,7 @@ const Contact = () => {
             <h2>Reach us directly, or request a formal quote</h2>
             <p>
               For a scoped proposal with pricing and timeline, use our{' '}
-              <Link to="/quote" style={{ color: 'var(--gold-dim)', fontWeight: 600 }}>quote request form</Link>.
+              <Link to="/quote" style={{ color: 'var(--magenta-dim)', fontWeight: 600 }}>quote request form</Link>.
               For everything else, reach us here.
             </p>
           </div>
@@ -40,7 +40,7 @@ const Contact = () => {
             <div className="imcontact-card">
               <FaPhone />
               <h4>Call us</h4>
-              <p>(+234) 09112972377</p>
+              <p>(+234) 09129830115</p>
             </div>
             <div className="imcontact-card">
               <FaEnvelope />

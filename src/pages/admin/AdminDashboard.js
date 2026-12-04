@@ -54,7 +54,7 @@ const AdminDashboard = () => {
               {posts.length} post{posts.length !== 1 ? 's' : ''}
             </h2>
             <button
-              className="img-btn img-btn--gold"
+              className="img-btn img-btn--brand"
               onClick={() => navigate('/admin/new')}
             >
               + New post

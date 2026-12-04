@@ -23,7 +23,7 @@ function HeroSection() {
             different vendors to launch one idea.
           </p>
           <div className="imhero-cta">
-            <Link to="/quote" className="img-btn img-btn--gold">Request a quote</Link>
+            <Link to="/quote" className="img-btn img-btn--brand">Request a quote</Link>
             <Link to="/services" className="img-btn img-btn--ghost-on-ink">See what we build</Link>
           </div>
 

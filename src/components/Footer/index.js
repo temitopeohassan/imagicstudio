@@ -1,6 +1,8 @@
 import '../../assets/css/theme.css';
 import { Link } from 'react-router-dom';
-import { FaInstagram, FaLinkedin, FaFacebookF, FaTwitter, FaMapMarker, FaPhone, FaEnvelope } from 'react-icons/fa';
+import logo from '../../assets/images/logo.png';
+import { FaInstagram, FaLinkedin, FaFacebookF, FaMapMarker, FaPhone, FaEnvelope } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 
 const Footer = () => {
   return (
@@ -8,7 +10,7 @@ const Footer = () => {
       <div className="img-container">
         <div className="imf-grid">
           <div>
-            <div className="imf-logo"><span>iMagic</span> Studio</div>
+            <div className="imf-logo"><img src={logo} alt="iMagic Studios" /></div>
             <p>
               Digital marketing, software, and blockchain development, built by one team in
               Lagos since 2004. We take products from idea to production — and keep them growing
@@ -32,13 +34,13 @@ const Footer = () => {
             <ul className="imf-contact-list">
               <li><FaMapMarker /> Suite D222 Ikota Shopping Complex, Ajah, Ibeju-Lekki, Lagos</li>
               <li><FaEnvelope /> hello@imagicstudio.co</li>
-              <li><FaPhone /> (+234) 09112972377</li>
+              <li><FaPhone /> (+234) 09129830115</li>
             </ul>
             <div className="imf-social">
-              <Link to="/instagram" target="_blank" rel="noreferrer" title="Instagram"><FaInstagram /></Link>
-              <Link to="/facebook" target="_blank" rel="noreferrer" title="Facebook"><FaFacebookF /></Link>
-              <Link to="/twitter" target="_blank" rel="noreferrer" title="Twitter"><FaTwitter /></Link>
-              <Link to="/linkedin" target="_blank" rel="noreferrer" title="LinkedIn"><FaLinkedin /></Link>
+              <a href="https://instagram.com/imagicstudioco" target="_blank" rel="noreferrer" title="Instagram"><FaInstagram /></a>
+              <a href="https://facebook.com" target="_blank" rel="noreferrer" title="Facebook"><FaFacebookF /></a>
+              <a href="https://x.com/imagicstudioco" target="_blank" rel="noreferrer" title="X (Twitter)"><FaXTwitter /></a>
+              <a href="http://linkedin.com" target="_blank" rel="noreferrer" title="LinkedIn"><FaLinkedin /></a>
             </div>
           </div>
         </div>

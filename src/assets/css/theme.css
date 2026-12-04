@@ -1,27 +1,27 @@
 /* ============================================================
    iMagic Studio — Design System
-   Palette: ink (near-black, blue undertone) + cool paper (light)
-   Accents: signal gold (CTA) + circuit teal (tech/blockchain)
+   Palette: taken from the logo (graphics/logo.jpg) —
+   pure black + logo magenta (#FF00FF) + logo silver (#999999) + white
    Type: Space Grotesk (display) / IBM Plex Sans (body) / IBM Plex Mono (labels)
    ============================================================ */
 
 :root {
-  --ink: #0A0E14;
-  --ink-soft: #12161F;
-  --ink-surface: #171D29;
-  --paper: #EDEFEA;
+  --ink: #000000;
+  --ink-soft: #0C0C0E;
+  --ink-surface: #18181B;
+  --paper: #F2F2F3;
   --paper-alt: #FFFFFF;
-  --ink-text: #12161F;
-  --paper-text: #ECEEE9;
-  --muted-on-ink: #8D95A6;
-  --muted-on-paper: #5B6472;
-  --gold: #E8A33D;
-  --gold-soft: #F4C97A;
-  --gold-dim: #B97F27;
-  --teal: #2FBFA3;
-  --teal-dim: #1F8A75;
-  --line-on-ink: rgba(236, 238, 233, 0.12);
-  --line-on-paper: rgba(18, 22, 31, 0.10);
+  --ink-text: #111113;
+  --paper-text: #F2F2F3;
+  --muted-on-ink: #999999;
+  --muted-on-paper: #5E5E66;
+  --magenta: #FF00FF;
+  --magenta-soft: #FF66FF;
+  --magenta-dim: #B000B0;
+  --silver: #999999;
+  --silver-dim: #6B6B6B;
+  --line-on-ink: rgba(242, 242, 243, 0.12);
+  --line-on-paper: rgba(17, 17, 19, 0.10);
   --radius: 4px;
   --max-width: 1180px;
 }
@@ -62,7 +62,7 @@
   font-size: 12px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold-dim);
+  color: var(--magenta-dim);
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -72,15 +72,15 @@
   content: '';
   width: 18px;
   height: 1px;
-  background: var(--gold-dim);
+  background: var(--magenta-dim);
   display: inline-block;
 }
 
 .img-eyebrow--on-ink {
-  color: var(--gold-soft);
+  color: var(--magenta-soft);
 }
 .img-eyebrow--on-ink::before {
-  background: var(--gold-soft);
+  background: var(--magenta-soft);
 }
 
 .img-container {
@@ -104,12 +104,12 @@
   transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
-.img-btn--gold {
-  background: var(--gold);
+.img-btn--brand {
+  background: var(--magenta);
   color: var(--ink);
 }
-.img-btn--gold:hover {
-  background: var(--gold-soft);
+.img-btn--brand:hover {
+  background: var(--magenta-soft);
   transform: translateY(-1px);
 }
 
@@ -118,8 +118,8 @@
   color: var(--paper-text);
 }
 .img-btn--ghost-on-ink:hover {
-  border-color: var(--gold-soft);
-  color: var(--gold-soft);
+  border-color: var(--magenta-soft);
+  color: var(--magenta-soft);
 }
 
 .img-btn--ghost-on-paper {
@@ -170,7 +170,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(10, 14, 20, 0.92);
+  background: rgba(0, 0, 0, 0.92);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line-on-ink);
 }
@@ -189,20 +189,11 @@
 .imh-logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  font-size: 19px;
-  color: var(--paper-text);
 }
-.imh-logo span {
-  color: var(--gold);
-}
-.imh-logo-mark {
-  width: 10px;
-  height: 10px;
-  background: var(--gold);
-  border-radius: 2px;
+.imh-logo img {
+  display: block;
+  height: 40px;
+  width: auto;
 }
 
 .imh-nav {
@@ -302,7 +293,7 @@
   display: block;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 30px;
-  color: var(--gold-soft);
+  color: var(--magenta-soft);
 }
 .imhero-stat span {
   font-size: 13px;
@@ -333,8 +324,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--teal);
-  box-shadow: 0 0 0 3px rgba(47, 191, 163, 0.18);
+  background: var(--magenta);
+  box-shadow: 0 0 0 3px rgba(255, 0, 255, 0.2);
 }
 .imcap-list {
   list-style: none;
@@ -357,7 +348,7 @@
   font-style: normal;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 11px;
-  color: var(--teal);
+  color: var(--silver);
 }
 
 /* -------------------- Pillars / Service grid -------------------- */
@@ -385,7 +376,7 @@
 .impillar-num {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 12px;
-  color: var(--gold-dim);
+  color: var(--magenta-dim);
 }
 
 @media (max-width: 900px) {
@@ -423,7 +414,7 @@
   font-size: 10.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--teal-dim);
+  color: var(--silver-dim);
   display: block;
   margin-bottom: 14px;
 }
@@ -458,7 +449,7 @@
 .improcess-step b {
   font-family: 'IBM Plex Mono', monospace;
   font-size: 13px;
-  color: var(--gold-soft);
+  color: var(--magenta-soft);
   background: var(--ink);
   padding-right: 10px;
 }
@@ -528,7 +519,7 @@
   color: var(--muted-on-ink);
 }
 .imbanner-crumbs a:hover {
-  color: var(--gold-soft);
+  color: var(--magenta-soft);
 }
 
 /* -------------------- About: stat / timeline panel -------------------- */
@@ -602,7 +593,7 @@
   padding: 32px 28px;
 }
 .imcontact-card svg {
-  color: var(--gold-dim);
+  color: var(--magenta-dim);
   font-size: 20px;
 }
 .imcontact-card h4 {
@@ -663,7 +654,7 @@
 .imform-shell select:focus,
 .imform-shell textarea:focus {
   outline: none;
-  border-color: var(--gold-dim);
+  border-color: var(--magenta-dim);
 }
 .imform-shell textarea {
   resize: vertical;
@@ -703,7 +694,7 @@
 }
 .imform-side li::marker {
   font-family: 'IBM Plex Mono', monospace;
-  color: var(--gold-dim);
+  color: var(--magenta-dim);
 }
 
 @media (max-width: 900px) {
@@ -734,13 +725,13 @@
   margin-bottom: 20px;
 }
 .imf-logo {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  font-size: 19px;
-  color: var(--paper-text);
   margin-bottom: 16px;
 }
-.imf-logo span { color: var(--gold); }
+.imf-logo img {
+  display: block;
+  height: 48px;
+  width: auto;
+}
 .imf-grid p {
   font-size: 14px;
   line-height: 1.7;
@@ -754,7 +745,7 @@
   margin-bottom: 12px;
   font-size: 14px;
 }
-.imf-links a:hover { color: var(--gold-soft); }
+.imf-links a:hover { color: var(--magenta-soft); }
 .imf-contact-list {
   list-style: none;
   margin: 0 0 20px;
@@ -782,8 +773,8 @@
   transition: border-color 0.15s ease, color 0.15s ease;
 }
 .imf-social a:hover {
-  border-color: var(--gold-soft);
-  color: var(--gold-soft);
+  border-color: var(--magenta-soft);
+  color: var(--magenta-soft);
 }
 .imf-bottom {
   padding: 22px 0;

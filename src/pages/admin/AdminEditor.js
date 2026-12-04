@@ -175,7 +175,7 @@ const AdminEditor = () => {
                   <button
                     type="submit"
                     disabled={saving}
-                    className="img-btn img-btn--gold"
+                    className="img-btn img-btn--brand"
                   >
                     {saving
                       ? 'Saving…'

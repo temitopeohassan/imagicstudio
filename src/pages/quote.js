@@ -456,7 +456,7 @@ const [description, setDescription] = useState('');
                     </textarea>
                   </div>
                
-                  <button disabled={loading} type="submit" className="img-btn img-btn--gold imform-submit">
+                  <button disabled={loading} type="submit" className="img-btn img-btn--brand imform-submit">
                     {loading ? 'Sending…' : 'Request quote'}
                   </button>
 

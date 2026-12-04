@@ -12,7 +12,7 @@ function CallToAction() {
           and you'll hear back from a person who can actually scope the work.
         </p>
         <div className="imcta-actions">
-          <Link to="/quote" className="img-btn img-btn--gold">Request a quote</Link>
+          <Link to="/quote" className="img-btn img-btn--brand">Request a quote</Link>
           <Link to="/contact" className="img-btn img-btn--ghost-on-ink">Talk to us first</Link>
         </div>
       </div>
