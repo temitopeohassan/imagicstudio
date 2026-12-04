@@ -40,7 +40,7 @@ const Footer = () => {
               <a href="https://instagram.com/imagicstudioco" target="_blank" rel="noreferrer" title="Instagram"><FaInstagram /></a>
               <a href="https://facebook.com" target="_blank" rel="noreferrer" title="Facebook"><FaFacebookF /></a>
               <a href="https://x.com/imagicstudioco" target="_blank" rel="noreferrer" title="X (Twitter)"><FaXTwitter /></a>
-              <a href="http://linkedin.com" target="_blank" rel="noreferrer" title="LinkedIn"><FaLinkedin /></a>
+              <a href="http://linkedin.com/company/imagicstudiocong" target="_blank" rel="noreferrer" title="LinkedIn"><FaLinkedin /></a>
             </div>
           </div>
         </div>
