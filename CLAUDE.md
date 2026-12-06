@@ -27,4 +27,4 @@ iMagic Studio marketing/blog site — a React 18 single-page app built with **Vi
 
 ## Workflow
 
-- Commit directly to `master` (solo/small-project flow); no PR required. Remote is GitHub (`gh` CLI available).
+- Commit directly to `main` (solo/small-project flow); no PR required. Remote is GitHub (`gh` CLI available).
