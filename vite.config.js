@@ -7,7 +7,8 @@ import react from '@vitejs/plugin-react';
 // unchanged. New files may use either `.js` or `.jsx`.
 export default defineConfig({
   plugins: [react()],
-  server: { port: 3000, open: true },
+  server: { port: 3000, open: true, allowedHosts: ['imagicstudio.co'] },
+  preview: { allowedHosts: ['imagicstudio.co'] },
   esbuild: {
     loader: 'jsx',
     include: /src\/.*\.jsx?$/,
