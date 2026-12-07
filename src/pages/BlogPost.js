@@ -22,7 +22,7 @@ function renderBody(body) {
   const flushList = () => {
     if (listBuffer.length === 0) return;
     elements.push(
-      <ul key={key++} style={{ paddingLeft: 20, margin: '12px 0' }}>
+      <ul key={key++}>
         {listBuffer.map((item, i) => (
           <li key={i} dangerouslySetInnerHTML={{ __html: inlineFmt(item) }} />
         ))}
@@ -50,13 +50,13 @@ function renderBody(body) {
 
     if (trimmed.startsWith('## ')) {
       elements.push(
-        <h2 key={key++} style={{ marginTop: 32 }}>
+        <h2 key={key++}>
           {trimmed.slice(3)}
         </h2>
       );
     } else if (trimmed.startsWith('### ')) {
       elements.push(
-        <h3 key={key++} style={{ marginTop: 24 }}>
+        <h3 key={key++}>
           {trimmed.slice(4)}
         </h3>
       );

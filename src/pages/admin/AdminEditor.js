@@ -68,8 +68,8 @@ const AdminEditor = () => {
       .replace(/\n/g, '<br/>');
   }, [body]);
 
-  // If editing a post that doesn't exist, redirect
-  if (!isNew && !existing) {
+  // If editing a post that doesn't exist (or is built in, so read-only), redirect
+  if (!isNew && (!existing || existing.builtIn)) {
     return <Navigate to="/admin" replace />;
   }
 

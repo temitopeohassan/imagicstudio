@@ -5,6 +5,7 @@ import Home from './pages/index';
 import About from './pages/about';
 import Services from './pages/services';
 import Contact from './pages/contact';
+import Portfolio from './pages/portfolio';
 import Blog from './pages/blog';
 import BlogPost from './pages/BlogPost';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -22,6 +23,7 @@ function App() {
         <Route exact path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
+        <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />

@@ -96,6 +96,14 @@ const AdminDashboard = () => {
                       <td>{formatDate(post.publishedAt)}</td>
                       <td>{formatDate(post.updatedAt)}</td>
                       <td>
+                        {post.builtIn ? (
+                          <span
+                            className="imservice-tag"
+                            title="Published with the site. Edit it in src/data/posts.js."
+                          >
+                            Built in
+                          </span>
+                        ) : (
                         <div className="imadmin-actions">
                           <button
                             className="img-btn img-btn--ghost-on-paper imadmin-btn-sm"
@@ -110,6 +118,7 @@ const AdminDashboard = () => {
                             Delete
                           </button>
                         </div>
+                        )}
                       </td>
                     </tr>
                   ))}
