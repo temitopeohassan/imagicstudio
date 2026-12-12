@@ -1,6 +1,6 @@
 import React, { useState, useCallback } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { getAllPosts, deletePost } from '../../utils/blogStore';
+import { getAllPosts, deletePost, isScheduled } from '../../utils/blogStore';
 import '../../assets/css/theme.css';
 
 function formatDate(iso) {
@@ -83,17 +83,34 @@ const AdminDashboard = () => {
                   {posts.map((post) => (
                     <tr key={post.id}>
                       <td>
-                        <Link
-                          to={`/blog/${post.slug}`}
-                          style={{ color: 'var(--ink-text)', fontWeight: 500 }}
-                        >
-                          {post.title}
-                        </Link>
+                        {isScheduled(post) ? (
+                          <span style={{ color: 'var(--ink-text)', fontWeight: 500 }}>
+                            {post.title}
+                          </span>
+                        ) : (
+                          <Link
+                            to={`/blog/${post.slug}`}
+                            style={{ color: 'var(--ink-text)', fontWeight: 500 }}
+                          >
+                            {post.title}
+                          </Link>
+                        )}
                       </td>
                       <td>
                         <span className="imservice-tag">{post.category}</span>
                       </td>
-                      <td>{formatDate(post.publishedAt)}</td>
+                      <td>
+                        {formatDate(post.publishedAt)}
+                        {isScheduled(post) && (
+                          <span
+                            className="imservice-tag"
+                            style={{ marginLeft: 8 }}
+                            title="Hidden from the blog until this date."
+                          >
+                            Scheduled
+                          </span>
+                        )}
+                      </td>
                       <td>{formatDate(post.updatedAt)}</td>
                       <td>
                         {post.builtIn ? (

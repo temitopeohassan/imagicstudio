@@ -38,19 +38,30 @@ function getStoredPosts() {
   return kept;
 }
 
+// A post is live once its publishedAt time has passed. Posts dated in the
+// future stay hidden from the public blog until then (checked against the
+// visitor's clock on each page load), but still show in /admin.
+export function isScheduled(post) {
+  return new Date(post.publishedAt) > new Date();
+}
+
 // ---- Core API ----
 
+// Every post, including scheduled ones. For /admin only.
 export function getAllPosts() {
   return [...BUILT_IN, ...getStoredPosts()];
 }
 
+// Live posts, newest first.
 export function getPublishedPosts() {
   return getAllPosts()
+    .filter((p) => !isScheduled(p))
     .sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
 }
 
+// Live posts only, so a scheduled post's URL redirects to /blog until its date.
 export function getPostBySlug(slug) {
-  return getAllPosts().find((p) => p.slug === slug) || null;
+  return getPublishedPosts().find((p) => p.slug === slug) || null;
 }
 
 export function getPostById(id) {
@@ -115,6 +126,6 @@ export function deletePost(id) {
 }
 
 export function getCategories() {
-  const posts = getAllPosts();
+  const posts = getPublishedPosts();
   return [...new Set(posts.map((p) => p.category).filter(Boolean))];
 }
