@@ -8,6 +8,7 @@ import Contact from './pages/contact';
 import Portfolio from './pages/portfolio';
 import Blog from './pages/blog';
 import BlogPost from './pages/BlogPost';
+import Quote from './pages/quote';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminEditor from './pages/admin/AdminEditor';
 import Header from './components/Header';
@@ -25,6 +26,7 @@ function App() {
         <Route path="/services" element={<Services />} />
         <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/quote" element={<Quote />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/admin" element={<AdminDashboard />} />

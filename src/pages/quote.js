@@ -5,6 +5,9 @@ import 'react-toastify/dist/ReactToastify.css';
 import axios from 'axios';
 import '../assets/css/theme.css';
 
+// imagic-backend. Override with VITE_API_URL (e.g. http://localhost:5000 when running it locally).
+const API_URL = (import.meta.env.VITE_API_URL || 'https://api.imagicstudio.co').replace(/\/+$/, '');
+
 
 const Quote = () => {
   
@@ -25,43 +28,41 @@ const [description, setDescription] = useState('');
 
 
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    console.log(name, email, company, phone, industry, budget, description, estimatedTurnaround, country, serviceRequired);
-    // Submit the form data to an API or perform any other action
 
     if (!name || !email || !phone || !company) {
       return toast.error('Please fill name, email, phone and company name');
     }
+
+    setLoading(true);
     try {
-      setLoading(true);
-      const { data } =  axios.post(`http://localhost:5000/api/quote/`, {
+      const { data } = await axios.post(`${API_URL}/api/quote`, {
         name, email, company, phone, industry, budget, description, estimatedTurnaround, country, serviceRequired,
+        // Hidden honeypot field: real visitors leave it empty.
+        prefix: event.target.elements.prefix?.value || '',
       });
-      setLoading(false);
       toast.success(data.message);
+
+      setTurnaround('');
+      setServiceRequired('');
+      setCountry('');
+      setName('');
+      setEmail('');
+      setCompany('');
+      setPhone('');
+      setIndustry('');
+      setBudget('');
+      setDescription('');
     } catch (err) {
-      setLoading(false);
       toast.error(
-        err.response && err.response.data.message
+        err.response && err.response.data && err.response.data.message
           ? err.response.data.message
-          : err.message
+          : 'We could not send your request. Please try again, or email us directly.'
       );
+    } finally {
+      setLoading(false);
     }
-
-
-
-
-    setTurnaround('');
-    setServiceRequired('');
-    setCountry('');
-    setName('');
-    setEmail('');
-    setCompany('');
-    setPhone('');
-    setIndustry('');
-    setBudget('');
-    setDescription('');
   };
 
     return (
