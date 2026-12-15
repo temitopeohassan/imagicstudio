@@ -47,6 +47,24 @@ const projects = [
     description: 'Website for a chemical manufacturing company.',
     url: 'https://horsegatechem.com.ng',
   },
+  {
+    id: 'grand-palladium',
+    name: 'Grand Palladium Events Center',
+    kicker: 'Event Center Website',
+    year: '2026',
+    image: '/portfolio/grandpalladium.png',
+    description: 'Website development.',
+    url: 'https://www.grandpalladium.ng',
+  },
+  {
+    id: 'drsq-oasis',
+    name: 'DRSQ Oasis',
+    kicker: 'Company Website',
+    year: '2026',
+    image: '/portfolio/drsqoasis.png',
+    description: 'Website development.',
+    url: 'https://drsqoasis.com',
+  },
 ];
 
 export default projects;
