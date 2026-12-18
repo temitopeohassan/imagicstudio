@@ -2,13 +2,27 @@ import { useCallback, useState } from 'react';
 import '../assets/css/theme.css';
 import { Link } from 'react-router-dom';
 import ProjectModal from '../components/ProjectModal';
+import projectTypes from '../components/PortfolioTypes';
 import projects from '../data/projects';
 
-const displayUrl = (url) => url.replace(/^https?:\/\//, '').replace(/\/$/, '');
+// Only projects whose type is registered can be rendered.
+const shownProjects = projects.filter((p) => {
+  if (projectTypes[p.type]) return true;
+  if (import.meta.env.DEV) console.warn(`Portfolio: unknown type "${p.type}" on project "${p.id}"`);
+  return false;
+});
+
+// Filter buttons: registry order, only types that have projects.
+const typesInUse = Object.keys(projectTypes).filter((t) =>
+  shownProjects.some((p) => p.type === t)
+);
 
 const Portfolio = () => {
   const [active, setActive] = useState(null);
+  const [filter, setFilter] = useState('all');
   const closeModal = useCallback(() => setActive(null), []);
+
+  const visible = filter === 'all' ? shownProjects : shownProjects.filter((p) => p.type === filter);
 
   return (
     <div className="img-root">
@@ -31,30 +45,25 @@ const Portfolio = () => {
             </p>
           </div>
 
-          <div className="imwork-grid">
-            {projects.map((p) => (
+          <div className="imblog-filters" role="group" aria-label="Filter projects by service">
+            {[['all', 'All'], ...typesInUse.map((t) => [t, projectTypes[t].label])].map(([key, label]) => (
               <button
                 type="button"
-                className="imwork-card"
-                key={p.id}
-                onClick={() => setActive(p)}
-                aria-label={`Open case study: ${p.name}`}
+                key={key}
+                className={`imblog-filter${filter === key ? ' active' : ''}`}
+                aria-pressed={filter === key}
+                onClick={() => setFilter(key)}
               >
-                <div className="imwork-chrome" aria-hidden="true">
-                  <span /><span /><span />
-                  <em>{displayUrl(p.url)}</em>
-                </div>
-                <div className="imwork-shot">
-                  <img src={p.image} alt={`${p.name} website screenshot`} loading="lazy" />
-                </div>
-                <div className="imwork-body">
-                  <span className="imservice-tag">{p.kicker} · {p.year}</span>
-                  <h4>{p.name}</h4>
-                  <p>{p.description}</p>
-                  <span className="imwork-visit">View project →</span>
-                </div>
+                {label}
               </button>
             ))}
+          </div>
+
+          <div className="imwork-grid">
+            {visible.map((p) => {
+              const { Card } = projectTypes[p.type];
+              return <Card key={p.id} project={p} onOpen={() => setActive(p)} />;
+            })}
           </div>
 
           <ProjectModal project={active} onClose={closeModal} />
